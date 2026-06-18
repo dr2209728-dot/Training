@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CALI SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#06080b;--base:#0d1017;--slab:#141720;--slab2:#1a1e28;
+  --line:#222530;--line2:#2a2f42;--text:#cdd0e0;--dim:#585b72;--dim2:#353848;
+  --amber:#f0a500;--amber2:#c88500;
+  --green:#22c55e;--green2:#16a34a;
+  --blue:#3b82f6;--teal:#06b6d4;
+  --red:#ef4444;--purple:#a855f7;--white:#f0f2ff;
+  --cyan:#00e5ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--void);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+.hdr{background:var(--base);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:300;}
+.hdr-top{display:flex;align-items:center;padding:12px 16px;gap:10px;}
+.logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:5px;color:var(--cyan);}
+.logo span{color:var(--amber);}
+.sess-pill{margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--dim);background:var(--slab2);padding:4px 9px;border-radius:20px;border:1px solid var(--line2);}
+.sess-pill b{color:var(--cyan);}
+.nav{display:flex;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.ntab{flex:1;padding:9px 4px;background:none;border:none;color:var(--dim);font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;-webkit-tap-highlight-color:transparent;text-align:center;white-space:nowrap;min-width:64px;}
+.ntab.active{color:var(--cyan);border-bottom-color:var(--cyan);}
+
+/* GOAL BAR */
+.gbar{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--base);border-bottom:1px solid var(--line);padding:0;}
+.gbar::-webkit-scrollbar{display:none;}
+.gc{flex-shrink:0;padding:6px 12px;border-right:1px solid var(--line);font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--dim);white-space:nowrap;line-height:1.5;}
+.gc strong{display:block;color:var(--amber);font-size:0.62rem;}
+
+/* PAGES */
+.page{display:none;padding-bottom:100px;}
+.page.active{display:block;}
+
+/* HERO */
+.plan-hero{padding:22px 16px 18px;background:linear-gradient(160deg,var(--slab2) 0%,var(--void) 100%);border-bottom:2px solid var(--line);position:relative;overflow:hidden;}
+.plan-hero::after{content:'';position:absolute;top:0;right:0;width:180px;height:100%;background:radial-gradient(ellipse at right,rgba(0,229,255,.06) 0%,transparent 70%);pointer-events:none;}
+.hero-eye{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--cyan);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px;opacity:.8;}
+.hero-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:2rem;letter-spacing:1px;color:var(--white);line-height:1;margin-bottom:8px;}
+.hero-title span{color:var(--cyan);}
+.hero-sub{font-size:0.76rem;color:var(--dim);line-height:1.6;max-width:340px;}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.htag{font-family:'Share Tech Mono',monospace;font-size:0.58rem;padding:3px 9px;border-radius:20px;border:1px solid;white-space:nowrap;}
+.ht-c{color:var(--cyan);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.07);}
+.ht-a{color:var(--amber);border-color:rgba(240,165,0,.3);background:rgba(240,165,0,.07);}
+.ht-g{color:var(--green);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.07);}
+
+/* DIVIDERS */
+.zdiv{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--slab2);border-top:2px solid var(--line);border-bottom:1px solid var(--line);}
+.zdiv-bar{width:3px;height:14px;border-radius:2px;flex-shrink:0;}
+.zdiv-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);}
+.zdiv-sub{font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--dim2);margin-left:auto;}
+
+/* STRIPS */
+.strip{padding:9px 16px;display:flex;align-items:flex-start;gap:9px;font-size:0.73rem;line-height:1.45;font-weight:500;border-bottom:1px solid var(--line);}
+.si{flex-shrink:0;font-size:.85rem;margin-top:1px;}
+.sb strong{display:block;font-family:'Share Tech Mono',monospace;font-size:0.54rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;}
+.s-cyan{background:rgba(0,229,255,.04);border-left:3px solid var(--cyan);}.s-cyan .sb{color:rgba(0,229,255,.7);}
+.s-amber{background:rgba(240,165,0,.04);border-left:3px solid var(--amber);}.s-amber .sb{color:rgba(240,165,0,.7);}
+.s-red{background:rgba(239,68,68,.04);border-left:3px solid var(--red);}.s-red .sb{color:rgba(239,68,68,.7);}
+.s-green{background:rgba(34,197,94,.04);border-left:3px solid var(--green);}.s-green .sb{color:rgba(34,197,94,.7);}
+.s-blue{background:rgba(59,130,246,.04);border-left:3px solid var(--blue);}.s-blue .sb{color:rgba(59,130,246,.7);}
+.s-purple{background:rgba(168,85,247,.04);border-left:3px solid var(--purple);}.s-purple .sb{color:rgba(168,85,247,.7);}
+
+/* SESSION HERO */
+.sess-hero{padding:16px 16px 12px;background:var(--base);border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.sess-hero::before{content:attr(data-bg);position:absolute;right:-4px;top:-14px;font-family:'Oswald',sans-serif;font-weight:700;font-size:7rem;opacity:.04;line-height:1;pointer-events:none;color:var(--white);}
+.sess-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.sess-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px currentColor;}
+.sess-lbl{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;flex:1;}
+.int-badge{font-family:'Share Tech Mono',monospace;font-size:0.56rem;padding:3px 8px;border-radius:3px;font-weight:700;letter-spacing:.5px;flex-shrink:0;}
+.b-jump{background:rgba(240,165,0,.12);color:var(--amber);border:1px solid rgba(240,165,0,.3);}
+.b-core{background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.25);}
+.b-bike{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.25);}
+.b-rest{background:rgba(88,91,114,.12);color:var(--dim);border:1px solid var(--line2);}
+.sess-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;line-height:1;letter-spacing:1px;color:var(--white);margin-bottom:5px;}
+.sess-focus{font-size:0.72rem;color:var(--dim);line-height:1.5;}
+
+/* SECTIONS */
+.sec{border-bottom:1px solid var(--line);}
+.sec-head{padding:7px 16px;background:var(--slab);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;}
+.sec-bar{width:3px;height:12px;border-radius:1px;flex-shrink:0;}
+.sec-lbl{font-family:'Oswald',sans-serif;font-weight:500;font-size:0.64rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);}
+.sec-cnt{margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:0.54rem;color:var(--dim2);}
+
+/* EXERCISE ROWS */
+.ex-list{padding:0;}
+.ex-row{border-bottom:1px solid rgba(34,37,48,.8);}
+.ex-row:last-child{border-bottom:none;}
+.ex-row.done .ex-main{opacity:.2;}
+.ex-main{display:flex;align-items:flex-start;gap:9px;padding:9px 16px 7px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s;}
+.ex-main:active,.ex-main:hover{background:var(--slab);}
+.no-tap{cursor:default;pointer-events:none;}
+.chk{width:18px;height:18px;border-radius:3px;border:1.5px solid var(--line2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.ex-row.done .chk{background:var(--green);border-color:var(--green);}
+.chk svg{display:none;}
+.ex-row.done .chk svg{display:block;}
+.ei{font-family:'Share Tech Mono',monospace;font-size:0.54rem;color:var(--dim2);width:14px;flex-shrink:0;padding-top:3px;}
+.eb{flex:1;min-width:0;}
+.en{font-size:0.84rem;font-weight:600;color:var(--text);line-height:1.25;}
+.ecs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.chip{font-family:'Share Tech Mono',monospace;font-size:0.54rem;padding:2px 6px;border-radius:2px;white-space:nowrap;}
+.c-s{background:rgba(59,130,246,.08);color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.c-r{background:rgba(240,165,0,.06);color:var(--amber);border:1px solid rgba(240,165,0,.18);}
+.c-n{background:var(--slab2);color:var(--dim);border:1px solid var(--line);font-style:italic;}
+.c-lvl{background:rgba(168,85,247,.08);color:var(--purple);border:1px solid rgba(168,85,247,.2);}
+
+/* EXPLAIN ACCORDION */
+.ex-explain{padding:0 16px 10px 43px;display:none;}
+.ex-row.open .ex-explain{display:block;}
+.explain-box{background:var(--slab2);border:1px solid var(--line2);border-radius:4px;padding:10px 12px;font-size:0.72rem;color:var(--dim);line-height:1.7;}
+.explain-box strong{color:var(--text);display:block;margin-bottom:3px;font-size:0.74rem;}
+.explain-box .prog-note{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--cyan);font-size:0.7rem;}
+
+/* LOG */
+.ex-log{padding:4px 16px 10px 43px;}
+.log-prev{font-family:'Share Tech Mono',monospace;font-size:0.56rem;color:var(--dim);margin-bottom:6px;}
+.log-prev span{color:var(--amber);}
+.log-row{display:flex;gap:5px;align-items:center;}
+.log-input{flex:1;background:var(--slab2);border:1px solid var(--line2);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:0.74rem;padding:7px 8px;border-radius:3px;text-align:center;-webkit-appearance:none;}
+.log-input:focus{outline:none;border-color:var(--cyan);}
+.log-input::placeholder{color:var(--dim2);}
+.log-unit{font-family:'Share Tech Mono',monospace;font-size:0.54rem;color:var(--dim);flex-shrink:0;}
+.log-btn{padding:7px 11px;background:var(--cyan);border:none;color:var(--void);font-family:'Oswald',sans-serif;font-weight:700;font-size:0.66rem;letter-spacing:1px;cursor:pointer;border-radius:3px;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.log-btn:active{background:rgba(0,229,255,.7);}
+.prog-hint{margin-top:5px;font-family:'Share Tech Mono',monospace;font-size:0.56rem;padding:4px 8px;border-radius:2px;}
+.hint-up{background:rgba(34,197,94,.08);color:var(--green);border:1px solid rgba(34,197,94,.2);}
+.hint-same{background:rgba(240,165,0,.06);color:var(--amber);border:1px solid rgba(240,165,0,.18);}
+
+/* PROGRESS */
+.prog-wrap{padding:10px 16px;background:var(--slab);border-top:1px solid var(--line);}
+.prog-row{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.56rem;color:var(--dim);margin-bottom:5px;}
+.prog-row span:last-child{color:var(--cyan);}
+.prog-track{height:2px;background:var(--line2);}
+.prog-fill{height:100%;background:var(--cyan);transition:width .3s ease;}
+
+/* BTNS */
+.btns{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid var(--line);}
+.btn{padding:14px 16px;background:none;border:none;border-right:1px solid var(--line);color:var(--dim);font-family:'Oswald',sans-serif;font-weight:500;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.btn:last-child{border-right:none;}
+.btn.p{background:var(--cyan);color:var(--void);font-weight:700;}
+.btn.p:active{background:rgba(0,229,255,.7);}
+
+/* TRACKER */
+.tracker-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);}
+.tbox{background:var(--slab);padding:14px 16px;}
+.tval{font-family:'Oswald',sans-serif;font-weight:700;font-size:2rem;letter-spacing:-1px;line-height:1;color:var(--cyan);}
+.tlbl{font-family:'Share Tech Mono',monospace;font-size:0.54rem;letter-spacing:1.5px;color:var(--dim);margin-top:4px;text-transform:uppercase;}
+.tsub{font-size:0.68rem;color:var(--dim);margin-top:3px;}
+
+.streak-row{display:flex;gap:5px;padding:12px 16px;background:var(--slab);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+.streak-row::-webkit-scrollbar{display:none;}
+.sday{width:28px;height:28px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;font-size:0.52rem;border:1px solid var(--line2);color:var(--dim2);}
+.sday.done{background:var(--cyan);border-color:var(--cyan);color:var(--void);font-weight:700;}
+.sday.today{border-color:var(--amber);color:var(--amber);}
+
+/* GOALS / SKILLS PAGE */
+.goals-hero{padding:20px 16px 16px;background:var(--base);border-bottom:1px solid var(--line);}
+.goals-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:2px;color:var(--white);margin-bottom:5px;}
+.goals-sub{font-size:0.74rem;color:var(--dim);line-height:1.5;}
+.gsec{padding:7px 16px;background:rgba(0,229,255,.04);border-bottom:1px solid var(--line);border-top:2px solid var(--line);font-family:'Share Tech Mono',monospace;font-size:0.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:7px;}
+.gsec::before{content:'';flex:0 0 3px;height:10px;background:var(--cyan);border-radius:1px;}
+.gcard{margin:10px 16px;background:var(--slab);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.gcard-head{padding:9px 14px;background:var(--slab2);border-bottom:1px solid var(--line);}
+.gcard-head h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--text);}
+.gcb{padding:10px 14px;}
+.dr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);}
+.dr:last-child{border-bottom:none;}
+.dl{font-size:0.74rem;color:var(--dim);flex:1;line-height:1.4;}
+.dv{font-family:'Share Tech Mono',monospace;font-size:0.7rem;text-align:right;flex-shrink:0;line-height:1.4;}
+.dv.a{color:var(--amber);}.dv.g{color:var(--green);}.dv.c{color:var(--cyan);}.dv.p{color:var(--purple);}
+
+/* SKILL PROGRESSION LADDER */
+.ladder{padding:10px 14px;}
+.lstep{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);position:relative;}
+.lstep:last-child{border-bottom:none;}
+.lstep-num{width:22px;height:22px;border-radius:50%;background:var(--slab2);border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--dim);flex-shrink:0;margin-top:1px;}
+.lstep.current .lstep-num{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08);}
+.lstep-body{flex:1;}
+.lstep-name{font-size:0.78rem;font-weight:600;color:var(--text);}
+.lstep.current .lstep-name{color:var(--cyan);}
+.lstep-desc{font-size:0.7rem;color:var(--dim);margin-top:2px;line-height:1.5;}
+.lstep-badge{font-family:'Share Tech Mono',monospace;font-size:0.52rem;padding:2px 7px;border-radius:10px;border:1px solid var(--line2);color:var(--dim);flex-shrink:0;margin-top:1px;}
+.lstep.current .lstep-badge{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08);}
+
+/* TIPS PAGE */
+.tip-card{margin:10px 16px;background:var(--slab);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.tip-head{padding:9px 14px;background:var(--slab2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;}
+.tip-icon{font-size:1rem;}
+.tip-head h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--text);}
+.tip-body{padding:12px 14px;}
+.tip-item{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:0.74rem;color:var(--dim);line-height:1.55;}
+.tip-item:last-child{border-bottom:none;}
+.tip-item::before{content:'▸';color:var(--cyan);flex-shrink:0;font-size:0.62rem;margin-top:2px;}
+
+/* HIST */
+.hist-wrap{padding:14px 16px;}
+.hist-lbl{font-family:'Share Tech Mono',monospace;font-size:0.56rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;}
+.hi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
+.hi:last-child{border-bottom:none;}
+.hi-line{width:2px;height:24px;border-radius:1px;flex-shrink:0;}
+.hi-name{font-size:0.8rem;font-weight:600;color:var(--text);}
+.hi-date{font-family:'Share Tech Mono',monospace;font-size:0.56rem;color:var(--dim);margin-top:2px;}
+.hi-ok{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--green);margin-left:auto;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--cyan);color:var(--void);padding:10px 22px;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;border-radius:3px;transition:transform .35s cubic-bezier(.34,1.4,.64,1);z-index:999;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* INFO LIST */
+.info-list{padding:8px 16px 12px;}
+.info-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);}
+.info-item:last-child{border-bottom:none;}
+.info-lbl{font-size:0.74rem;color:var(--dim);flex:1;line-height:1.4;}
+.info-val{font-family:'Share Tech Mono',monospace;font-size:0.68rem;text-align:right;flex-shrink:0;}
+.iv-r{color:var(--red);}.iv-a{color:var(--amber);}.iv-g{color:var(--green);}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo">CALI<span>SYS</span></div>
+    <div class="sess-pill">SESSION <b id="sessNum">1</b></div>
+  </div>
+  <div class="nav">
+    <button class="ntab active" onclick="go('training')">Training</button>
+    <button class="ntab" onclick="go('skills')">Skills</button>
+    <button class="ntab" onclick="go('tracker')">Tracker</button>
+    <button class="ntab" onclick="go('plan')">Plan</button>
+    <button class="ntab" onclick="go('tipps')">Ernährung</button>
+  </div>
+</div>
+
+<!-- GOAL BAR -->
+<div class="gbar">
+  <div class="gc"><strong>PLANCHE</strong>Tuck → Full</div>
+  <div class="gc"><strong>FRONT LEVER</strong>Tuck → Full</div>
+  <div class="gc"><strong>HANDSTAND</strong>Wall → Free</div>
+  <div class="gc"><strong>PULL-UPS</strong>Band → 10 frei</div>
+  <div class="gc"><strong>L-SIT</strong>Band → 20s frei</div>
+  <div class="gc"><strong>KFA</strong>Runter, lean & stark</div>
+  <div class="gc"><strong>BIKE</strong>Zone 2, 1-2×/Woche</div>
+  <div class="gc"><strong>JUMPS</strong>alle 1-2 Wochen</div>
+</div>
+
+<!-- ══ PAGE: TRAINING ══ -->
+<div class="page active" id="page-training">
+  <div id="sessContent"></div>
+  <div class="hist-wrap">
+    <div class="hist-lbl">Zuletzt trainiert</div>
+    <div id="hl"><div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--dim)">NOCH KEINE SESSIONS</div></div>
+  </div>
+</div>
+
+<!-- ══ PAGE: SKILLS (progressions) ══ -->
+<div class="page" id="page-skills">
+  <div class="goals-hero">
+    <div class="hero-eye">Skill-Roadmap</div>
+    <div class="goals-title">PROGRESSIONEN</div>
+    <div class="goals-sub">Dein aktueller Stand ist markiert. Erst die aktuelle Stufe meistern (saubere Form, volle Reps/Zeit), dann zur nächsten.</div>
+  </div>
+  <div id="skillContent"></div>
+</div>
+
+<!-- ══ PAGE: TRACKER ══ -->
+<div class="page" id="page-tracker">
+  <div class="plan-hero">
+    <div class="hero-eye">Fortschritt</div>
+    <div class="hero-title">DEIN <span>TRACKER</span></div>
+    <div class="hero-sub">Konsistenz und saubere Technik schlagen Tempo. Jede Session zählt.</div>
+  </div>
+  <div class="tracker-grid">
+    <div class="tbox"><div class="tval" id="tr-sessions">0</div><div class="tlbl">Sessions</div><div class="tsub">Gesamt</div></div>
+    <div class="tbox"><div class="tval" id="tr-streak">0</div><div class="tlbl">Streak</div><div class="tsub">Tage in Folge</div></div>
+    <div class="tbox"><div class="tval" id="tr-week">0</div><div class="tlbl">Diese Woche</div><div class="tsub">von 4-5 Ziel</div></div>
+    <div class="tbox"><div class="tval" id="tr-best">—</div><div class="tlbl">Lieblings-Tag</div><div class="tsub">Meiste Sessions</div></div>
+  </div>
+
+  <div class="zdiv" style="margin-top:1px;">
+    <div class="zdiv-bar" style="background:var(--cyan)"></div>
+    <div class="zdiv-title">Letzte 28 Tage</div>
+    <div class="zdiv-sub">Grün = trainiert</div>
+  </div>
+  <div class="streak-row" id="streakDots"></div>
+
+  <div class="zdiv">
+    <div class="zdiv-bar" style="background:var(--green)"></div>
+    <div class="zdiv-title">Wochenziel Status</div>
+  </div>
+  <div class="info-list">
+    <div class="info-item"><div class="info-lbl">Ziel: 3 Calisthenics + 1-2 Bike</div><div class="info-val" id="week-status" style="color:var(--cyan)">—</div></div>
+    <div class="info-item"><div class="info-lbl">Nächste Session</div><div class="info-val" id="next-sess" style="color:var(--amber)">—</div></div>
+    <div class="info-item"><div class="info-lbl">Gesamttrainingstage</div><div class="info-val" id="total-days" style="color:var(--green)">—</div></div>
+  </div>
+
+  <div class="zdiv">
+    <div class="zdiv-bar" style="background:var(--purple)"></div>
+    <div class="zdiv-title">Körpergewicht (optional)</div>
+  </div>
+  <div style="padding:10px 16px;">
+    <div class="log-row">
+      <input class="log-input" id="weightInput" type="number" placeholder="kg" step="0.1" min="0">
+      <div class="log-unit">kg</div>
+      <button class="log-btn" onclick="logWeight()">SPEICHERN</button>
+    </div>
+    <div id="weightHistory" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- ══ PAGE: PLAN (Wochenstruktur + Methodik) ══ -->
+<div class="page" id="page-plan">
+  <div class="goals-hero">
+    <div class="hero-eye">Langfristige Struktur</div>
+    <div class="goals-title">DEIN PLAN</div>
+    <div class="goals-sub">Ganzkörper-Calisthenics, wissenschaftlich strukturiert. Technik vor Tempo.</div>
+  </div>
+  <div id="planContent"></div>
+</div>
+
+<!-- ══ PAGE: ERNÄHRUNG ══ -->
+<div class="page" id="page-tipps">
+  <div class="plan-hero">
+    <div class="hero-eye">Knowledge Base</div>
+    <div class="hero-title">ERNÄHRUNG & <span>RECOVERY</span></div>
+    <div class="hero-sub">Kraft-zu-Gewicht-Verhältnis ist alles für deine Ziele. Hier die Fakten.</div>
+  </div>
+  <div id="tippsContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+//  WARM-UP LIBRARY — full joint prep (wrists, shoulders, elbows, hips, scapula)
+//  Used at the start of every Calisthenics session
+// ══════════════════════════════════════════════
+const WARMUP_FULL = [
+  {n:'Allgemeine Erwärmung', s:'3–5 min', r:'—', note:'Puls hoch', ex:'Seilspringen, Hampelmann oder lockeres Joggen auf der Stelle. Ziel: Körpertemperatur hoch, Gelenke durchblutet, bevor es an die spezifische Vorbereitung geht.'},
+  {n:'Handgelenk-Mobilisation', s:'2×10/Richtung', r:'—', note:'Kreisen + Flexion/Extension', ex:'Hände falten und kreisen, dann Handgelenke einzeln in alle Richtungen kreisen. Anschließend auf Knien: Handflächen am Boden, Finger zu dir zeigend, Gewicht langsam vor und zurück verlagern. Sehr wichtig — Handgelenke tragen bei Calisthenics enorme Last (Push-Ups, Handstand, Planche).'},
+  {n:'Handgelenk-Stärkung — Wrist Walks', s:'1 min', r:'—', note:'Vorbereitung Handstand/Planche', ex:'In Liegestützposition: Hände abwechselnd nach vorne, hinten, seitlich "laufen" lassen, Gewicht dabei verteilen. Bereitet die Handgelenke gezielt auf Druckbelastung in Extension vor (wichtig für Planche und Handstand).'},
+  {n:'Ellenbogen-Vorbereitung — Pronation/Supination', s:'2×10', r:'—', note:'', ex:'Arme vor dem Körper ausgestreckt, Handflächen abwechselnd nach oben und unten drehen (wie eine Glühbirne eindrehen). Bereitet die Ellenbogen auf Rotationsbelastung bei Dips und Push-Ups vor.'},
+  {n:'Schulter Armkreisen', s:'2×15/Richtung', r:'—', note:'Groß und kontrolliert', ex:'Große, langsame Armkreise vorwärts und rückwärts. Schultern komplett durchbewegen, nicht hektisch.'},
+  {n:'Scapula CARs (Schulterblatt-Kontrolle)', s:'2×8', r:'—', note:'Protraktion/Retraktion/Elevation/Depression', ex:'Im Vierfüßlerstand oder Hängen an der Stange: Schulterblätter aktiv nach vorne schieben (Protraktion), zusammenziehen (Retraktion), nach oben ziehen (Elevation) und nach unten drücken (Depression). Diese vier Bewegungen sind das Fundament für Planche, Front Lever und Handstand — hier wird die Schulter "programmiert".'},
+  {n:'Band Pull-Apart', s:'2×15', r:'45s', note:'Skapula + Rotatorenmanschette', ex:'Widerstandsband auf Schulterhöhe mit beiden Händen halten, auf Schulterbreite auseinanderziehen bis es die Brust berührt, kontrolliert zurück. Aktiviert die hintere Schulter und Rotatorenmanschette — wichtig zum Schutz vor Schulterproblemen bei viel Druckbelastung.'},
+  {n:'Cat-Cow + Hüftkreisen', s:'1–2 min', r:'—', note:'Wirbelsäule + Hüfte', ex:'Im Vierfüßlerstand Rücken runden und hohlen (Cat-Cow), dann im Stand große Hüftkreise in beide Richtungen. Mobilisiert Wirbelsäule und Hüftgelenke für Pike-Positionen und L-Sit.'},
+  {n:'Hip Flexor Lunge + Reach', s:'45s/Seite', r:'—', note:'Hüftbeuger dehnen', ex:'Tiefer Ausfallschritt, hinteres Knie am Boden, Becken nach vorne kippen bis Zug in der Hüftbeuge-Vorderseite. Arm der gleichen Seite zur Decke strecken und leicht zur Gegenseite lehnen. Wichtig, da deine Hüftbeuger laut deiner Einschätzung aktuell schwach/verkürzt sind — beeinflusst L-Sit und Front Lever direkt.'},
+  {n:'Aktivierung — Scapular Push-Up', s:'2×10', r:'45s', note:'Aktive Protraktion üben', ex:'In Liegestützposition (Arme gestreckt), nur die Schulterblätter zusammenziehen und wieder auseinanderschieben (Brustkorb sackt zwischen Schulterblättern durch, dann wieder hoch), Ellenbogen bleiben gestreckt. Das ist die Grundlage für aktive Protraktion bei Push-Ups, Dips, Planche und Handstand — diese Übung WIRD in jeder Session wiederholt, weil sie für deine Ziele zentral ist.'},
+  {n:'Wrist Push-Up Prep (Faust/Fingerspitzen optional)', s:'2×8', r:'—', note:'Nur falls Handgelenke empfindlich', ex:'Leichte Liegestütz-artige Belastung auf den Fäusten oder Fingerkuppen (sehr sanft), um die Handgelenke zusätzlich auf Druck vorzubereiten. Bei Schmerzen weglassen und stattdessen mehr Zeit in die Mobilisation investieren.'},
+];
+
+
+const S = [
+{
+  id:'sA', color:'var(--cyan)', emoji:'🤸', tag:'GANZKÖRPER A', title:'SKILL-FOKUS: HANDSTAND & PLANCHE-PREP',
+  intensity:'SKILL', iCls:'b-core', dataBg:'A',
+  focus:'Ganzkörper mit Fokus auf Handstand-Balance und Planche-Grundlagen (Protraktion, Plank-Variationen). Push-Schwerpunkt.',
+  info:'🕐 60–75 Min · Wand + Klimmzugstange + Matte',
+  stop:null, warn:'Technik vor Tempo — bei Form-Verlust Satz beenden statt durchzuziehen.',
+  warmup: 'FULL',
+  secs:[
+    {l:'SKILL — HANDSTAND & SCHULTERBLATT', c:'var(--cyan)', e:[
+      {n:'Wall Handstand (Bauch zur Wand)', s:'4×20–30s', r:'90s', note:'Übergangsskill', ex:'Hände schulterbreit ca. 15-20cm von der Wand, in den Handstand kicken sodass der Bauch zur Wand zeigt. Aktiv durch die Schultern drücken (Protraktion), Körper gerade wie ein Brett. Wenn 30s sauber gelingen: nächste Stufe ist Handstand mit Rücken zur Wand für mehr Balance-Anforderung.', log:false, level:'L1'},
+      {n:'Pike Hold an Wand (Füße erhöht)', s:'3×20s', r:'60s', note:'Schulterdruck + Kompression', ex:'Hände auf dem Boden, Füße auf einer Bank/Stufe, Hüfte so hoch wie möglich (umgekehrtes V), Schultern aktiv drücken (nicht einsinken). Bereitet die Schulterposition für den Handstand vor und trainiert Kompression für L-Sit/Planche.', log:false, level:'L1'},
+      {n:'Planche Lean (Front Support)', s:'4×15–20s', r:'60s', note:'Planche-Fundament — Protraktion!', ex:'Aus dem Liegestütz-Support die Schultern weit über die Hände nach vorne lehnen, Schulterblätter aktiv protrahiert (nach vorne/oben geschoben), Rumpf fest wie ein Brett, Becken nicht durchhängen lassen. So weit lehnen wie es kontrolliert geht. Das ist DIE Grundübung für deinen Planche-Weg — hier entsteht die Kraft in Schulter und Rumpf, die später alles trägt.', log:false, level:'L1'},
+    ]},
+    {l:'PUSH — KRAFT', c:'var(--blue)', e:[
+      {n:'Push-Ups (normal, aktive Protraktion)', s:'4×8–12', r:'90s', note:'Bewusst Schulterblätter bewegen', ex:'Standard-Liegestütz, aber am oberen Punkt zusätzlich die Schulterblätter aktiv auseinanderschieben (Protraktion) — der obere Rücken rundet sich leicht. Unten Schulterblätter wieder zusammenziehen. Diese bewusste Bewegung baut exakt die Schultermechanik auf, die für Planche und Handstand gebraucht wird. Bei 12 sauberen Wiederholungen in 4 Sätzen: nächste Progression ist Archer Push-Up.', log:true, level:'aktuell: ~10'},
+      {n:'Breite Push-Ups', s:'3×8–12', r:'90s', note:'Brust breit', ex:'Hände deutlich breiter als Schulterbreit, Ellenbogen zeigen leicht nach außen. Trainiert die Brust in größerer Bandbreite. Gleiche Protraktion am Ende der Bewegung wie bei normalen Push-Ups.', log:true, level:'aktuell: ~10'},
+      {n:'Diamond Push-Ups', s:'3×5–8', r:'90s', note:'Trizeps — Planche braucht starke Trizeps', ex:'Hände unter der Brust zu einem Diamant formen, Ellenbogen eng am Körper. Trizeps-Fokus, direkt relevant für Planche (Trizeps muss den Körper im gestreckten Arm stabilisieren).', log:true, level:'aktuell: 3-5'},
+    ]},
+    {l:'PULL — TECHNIK & KRAFT', c:'var(--purple)', e:[
+      {n:'Unterstützter Klimmzug (Band, Untergriff)', s:'4×6–10', r:'2min', note:'TECHNIK-FOKUS, nicht Maximalkraft', ex:'Starkes Widerstandsband um die Stange und unter ein Knie oder beide Füße. Ziel: perfekte Bewegung — voller Hang unten (Schulterblätter aktiv, nicht passiv hängen), explosionsfrei hochziehen, Brust Richtung Stange, Schulterblätter ziehen sich zusammen (Retraktion) am oberen Punkt. Lieber 1 Band-Stärke schwächer wählen und Technik perfektionieren, als mit zu viel Unterstützung durchzuschummeln.', log:true, level:'Band, Untergriff'},
+      {n:'Scapular Pulls (Hängend)', s:'3×8', r:'60s', note:'Retraktion + Depression unter Last', ex:'An der Stange hängen (mit Band falls nötig), Arme bleiben gestreckt, nur die Schulterblätter nach unten/zusammenziehen (Depression + Retraktion), kurz halten, kontrolliert wieder hängen lassen. Das ist die Pull-Version der Protraktions-Übung — beide zusammen bauen die volle Schulterblatt-Kontrolle für Front Lever auf.', log:false, level:'Vorstufe Front Lever'},
+      {n:'Rudern (Tisch/Türrahmen/Band)', s:'3×10–12', r:'90s', note:'Rückenkraft + Pull-Vorbereitung', ex:'Unter einem stabilen Tisch oder mit Band: Körper gerade, zur Brust/Bauch ziehen, Schulterblätter am Ende zusammenziehen. Baut die Rückenkraft auf, die Klimmzüge und Front Lever brauchen, ohne die Stange zu belasten — gut zur Ergänzung.', log:true, level:'Aufbau'},
+    ]},
+    {l:'CORE', c:'var(--green)', e:[
+      {n:'Hollow Body Hold', s:'4×20–30s', r:'60s', note:'Fundament für ALLES', ex:'Rückenlage, unterer Rücken fest am Boden (kein Hohlkreuz!), Arme über dem Kopf gestreckt, Beine gestreckt knapp über dem Boden. Wenn das zu schwer ist: Knie anwinkeln oder Arme neben dem Körper lassen. Diese Position ist die Basis-Körperspannung für Front Lever, Handstand und Planche — hier zählt jede Sekunde mit korrekter Form mehr als 10s mit Hohlkreuz.', log:false, level:'L1-2'},
+      {n:'Dead Bug', s:'3×8/Seite', r:'60s', note:'Kontrolle + Anti-Extension', ex:'Rückenlage, Arme senkrecht hoch, Knie 90°. Gegenüberliegenden Arm und Bein langsam zum Boden senken, unterer Rücken bleibt FLACH am Boden (keine Hohlkreuz-Bewegung). Wenn der Rücken sich wölbt, Bewegungsausmaß verkleinern.', log:false, level:'L1'},
+      {n:'L-Sit Progression (Band-unterstützt, Beine angezogen)', s:'4×10–15s', r:'75s', note:'Hüftbeuger + Kompression', ex:'Auf Parallettes/Stühlen oder Boden, Hände neben den Hüften. Mit Widerstandsband von oben (z.B. über Klimmzugstange) am Oberkörper unterstützt, Knie zur Brust ziehen und kurz halten — Oberkörper aufrecht, Schultern nach unten gedrückt (Depression). Das Band nimmt Gewicht ab, damit du die Position erst mal sauber fühlen kannst. Sobald 15s mit weniger Unterstützung gelingen: Band etwas schwächer wählen.', log:false, level:'Band + Knie an'},
+      {n:'Bridge / Hip Thrust', s:'4×15', r:'60s', note:'Beckenboden + Glute-Kette', ex:'Rückenlage, Knie angewinkelt, Füße hüftbreit auf dem Boden. Becken nach oben drücken bis Oberkörper und Oberschenkel eine gerade Linie bilden, oben 2s halten und Gesäß bewusst anspannen, dann kontrolliert absenken. Aktiviert Beckenboden und Gesäßmuskulatur gemeinsam — eine der direktesten Übungen für Beckenboden-Kraft unter echter Belastung statt nur isoliert.', log:false, level:'L1'},
+      {n:'Beckenboden — bewusste An- & Entspannung', s:'3×10 Atemzüge', r:'30s', note:'Zwerchfellatmung', ex:'Locker liegen, Knie angewinkelt. Tief in den Bauch einatmen (Bauch hebt sich, Beckenboden entspannt komplett), beim Ausatmen den Beckenboden sanft nach oben ziehen (wie das Zurückhalten von Urin, aber nur ca. 30% Kraft), dann beim nächsten Einatmen wieder vollständig loslassen. Die Entspannung ist genauso Teil der Übung wie die Anspannung — direkt nach Bridge/Hip Thrust ein guter Moment, um die Aktivierung bewusst wieder herunterzufahren.', log:false, level:'L1'},
+    ]},
+  ],
+  cooldown:[
+    {n:'Handgelenk-Dehnung', s:'45s/Position', r:'—', note:'', ex:'Handflächen am Boden, Finger zu dir zeigend, sanft zurücklehnen. Dann Handrücken am Boden, Finger zu dir zeigend, sanft Gewicht draufgeben. Wichtig nach viel Druckbelastung.'},
+    {n:'Brust- & Schulterdehnung (Türrahmen)', s:'45s/Seite', r:'—', note:'', ex:'Unterarm im Türrahmen, Körper leicht wegdrehen bis Zug in der Brust spürbar ist.'},
+    {n:'Lat-Dehnung (an Stange hängen, locker)', s:'30–45s', r:'—', note:'', ex:'Locker an der Klimmzugstange hängen, Schultern komplett passiv, Körpergewicht zieht die Lats lang.'},
+    {n:'Hüftbeuger-Dehnung', s:'45s/Seite', r:'—', note:'', ex:'Wie im Warm-up, jetzt als entspannte Dehnung halten — nach L-Sit/Pike Arbeit wichtig.'},
+  ],
+  recovery:{
+    cns:[
+      {lbl:'Handgelenke schmerzen', val:'Mehr Mobilisation, weniger Druckbelastung', cls:'r'},
+      {lbl:'Schulter fühlt sich instabil an', val:'Skill-Sätze verkürzen, Scapula-Arbeit priorisieren', cls:'a'},
+      {lbl:'Form bleibt die ganze Session sauber', val:'Nächste Session leichte Progression testen', cls:'g'},
+    ],
+    tipps:['Skill-Übungen (Handstand, Planche Lean) IMMER zuerst, wenn das Nervensystem frisch ist','Niemals Skill-Arbeit ins Muskelversagen treiben — Qualität der Position zählt, nicht Ermüdung','Wenn eine Progression 2-3 Sessions lang konstant mit perfekter Form gelingt, ist das das Signal für die nächste Stufe','Handgelenke brauchen oft länger als Muskeln — bei Beschwerden lieber 1-2 Tage Pause als durchziehen'],
+  }
+},
+{
+  id:'sB', color:'var(--purple)', emoji:'🔥', tag:'GANZKÖRPER B', title:'SKILL-FOKUS: FRONT LEVER & PULL',
+  intensity:'SKILL', iCls:'b-jump', dataBg:'B',
+  focus:'Ganzkörper mit Fokus auf Front-Lever-Progressionen und Pull-Kraft. Rücken- und Rumpf-Schwerpunkt.',
+  info:'🕐 60–75 Min · Klimmzugstange + Band + Matte',
+  stop:null, warn:'Front Lever Progressionen sind intensiv für den unteren Rücken — bei Hohlkreuz sofort Stufe zurück.',
+  warmup: 'FULL',
+  secs:[
+    {l:'SKILL — FRONT LEVER PROGRESSION', c:'var(--purple)', e:[
+      {n:'Tuck Front Lever Hold', s:'4×8–12s', r:'90s', note:'Startstufe', ex:'An der Stange hängen (Übergriff oder Untergriff), Knie eng zur Brust ziehen, Oberkörper waagerecht bringen — Becken kippt nach hinten, unterer Rücken bleibt rund/neutral (NICHT ins Hohlkreuz fallen). Schulterblätter aktiv nach unten ziehen (Depression), Arme komplett gestreckt. Halte die Position nur so lange wie die Form perfekt bleibt. Bei 12s sauber über mehrere Sessions: nächste Stufe ist Advanced Tuck (Knie weiter weg vom Körper).', log:false, level:'L1 — aktuell'},
+      {n:'Negative Front Lever Rows (aus Tuck)', s:'3×5', r:'90s', note:'Exzentrische Kraft', ex:'Aus der Tuck-Front-Lever-Position einen Rudern-Zug zur Stange machen (Brust zur Stange ziehen) und dann langsam (3-4s) wieder in die gestreckte Tuck-Position zurücksinken lassen. Baut die Zugkraft auf, die für Front Lever UND normale Klimmzüge gebraucht wird.', log:false, level:'Kraftaufbau'},
+      {n:'Skin the Cat', s:'3×3–5', r:'90s', note:'Schultermobilität + Kontrolle', ex:'An der Stange hängen, Beine durch die Arme nach hinten und unten rollen lassen (Körper dreht sich rückwärts), so weit wie es schmerzfrei und kontrolliert geht, dann zurück. Öffnet die Schultern in einem Bewegungsbereich, der für Front Lever und fortgeschrittene Skills wichtig ist. Ganz sanft beginnen.', log:false, level:'Mobilität'},
+    ]},
+    {l:'PULL — KRAFT', c:'var(--blue)', e:[
+      {n:'Unterstützter Klimmzug (Band, Übergriff)', s:'4×6–10', r:'2min', note:'TECHNIK-FOKUS — Übergriff diesmal', ex:'Gleiches Prinzip wie Session A, aber Übergriff (Handflächen vom Körper weg) — das ist die Zielgriffart für "saubere Pull-Ups". Voller Hang unten mit aktiven Schulterblättern, kontrollierter Zug, Brust zur Stange, oben kurz halten. Form geht immer vor Wiederholungszahl.', log:true, level:'Band, Übergriff'},
+      {n:'Australian Rows (flacher Winkel)', s:'4×10–15', r:'90s', note:'Horizontaler Pull, einfacher als Klimmzug', ex:'Unter einer stabilen Stange oder Tisch liegen, Körper gerade wie ein Brett, zur Stange ziehen. Je flacher der Körperwinkel (Füße weiter weg), desto schwerer. Gute Ergänzung um Pull-Volumen zu erhöhen ohne die Schulter/Griff so stark zu belasten wie Klimmzüge.', log:true, level:'Aufbau'},
+      {n:'Active Hang (Schulterblatt-Kontrolle)', s:'3×20–30s', r:'60s', note:'Depression unter vollem Körpergewicht', ex:'An der Stange hängen (ohne Band), Schulterblätter aktiv nach unten ziehen (nicht bis zu den Ohren hochrutschen lassen), Körper hängt entspannt aber Schultern sind "aktiviert". Bereitet Schultern und Griff auf unassistierte Klimmzüge vor.', log:false, level:'Aufbau'},
+    ]},
+    {l:'PUSH — VOLUMEN', c:'var(--cyan)', e:[
+      {n:'Pike Push-Ups', s:'4×6–10', r:'90s', note:'Schultern + Handstand-Kraft', ex:'Hüfte hoch (umgekehrtes V), Kopf zwischen die Hände nach unten und wieder hochdrücken. Baut die Schulterdrück-Kraft auf, die für Handstand-Push-Ups später nötig ist. Aktive Protraktion am oberen Punkt nicht vergessen.', log:true, level:'Aufbau'},
+      {n:'Dips (Stühle/Bank, Protraktion+Depression)', s:'3×6–10', r:'90s', note:'Bewusste Schulterkontrolle', ex:'Zwischen zwei Stühlen oder an einer Bank, Arme strecken und beugen. Oben: Schulterblätter aktiv nach unten ziehen (Depression), nicht zu den Ohren hochziehen lassen. Unten: leichte Protraktion erlauben, aber kontrolliert — kein Einsinken in die Schulter. Falls noch zu schwer: Beine stärker aufstellen um Gewicht zu reduzieren.', log:true, level:'Aufbau — ggf. Beine entlasten'},
+    ]},
+    {l:'CORE', c:'var(--green)', e:[
+      {n:'Hollow Body Rocks', s:'3×8–10', r:'60s', note:'Dynamische Körperspannung', ex:'In der Hollow-Body-Position (siehe Session A) sanft vor und zurück schaukeln, ohne dass sich der untere Rücken vom Boden löst oder wölbt. Trainiert Körperspannung unter Bewegung — relevant für Front Lever Transitions.', log:false, level:'L1-2'},
+      {n:'Pike Compression (Boden, Beine erhöht optional)', s:'4×8–12', r:'75s', note:'Hüftbeuger — explizit angefragt', ex:'Sitzend oder im L-Sit-Ansatz: Beine gestreckt anheben Richtung Brust, Oberkörper bleibt aufrecht (Kompression in der Hüfte, nicht Rundung im Rücken). Wenn am Boden zu schwer: Rückenlage, Beine gestreckt langsam zur Decke heben und wieder senken ohne dass der Rücken sich wölbt. Direkt auf deine Hüftbeuger-Schwäche ausgerichtet — diese Übung ist Pflicht für L-Sit und Front Lever.', log:false, level:'Aufbau Hüftbeuger'},
+      {n:'Side Plank', s:'3×20–30s/Seite', r:'60s', note:'Obliques + laterale Stabilität', ex:'Seitstütz auf dem Unterarm, Körper gerade von Kopf bis Fuß, Hüfte nicht durchsacken lassen. Wichtig für die seitliche Stabilität, die bei einarmigen Progressionen später gebraucht wird.', log:false, level:'L1'},
+      {n:'Bridge / Hip Thrust', s:'4×15', r:'60s', note:'Beckenboden + Glute-Kette', ex:'Rückenlage, Knie angewinkelt, Füße hüftbreit auf dem Boden. Becken nach oben drücken bis Oberkörper und Oberschenkel eine gerade Linie bilden, oben 2s halten und Gesäß bewusst anspannen, dann kontrolliert absenken. Aktiviert Beckenboden und Gesäßmuskulatur gemeinsam — eine der direktesten Übungen für Beckenboden-Kraft unter echter Belastung statt nur isoliert.', log:false, level:'L1'},
+      {n:'Beckenboden — schnelle Kontraktionen', s:'4×12', r:'30s', note:'Reaktionsfähigkeit', ex:'Locker liegen oder sitzen. Kurze, knackige An- und Entspannungen im Wechsel (ca. 1s an, 1s komplett los), ohne den Atem anzuhalten. Trainiert die schnelle Reaktionsfähigkeit des Beckenbodens — relevant bei plötzlicher Belastung wie Landungen oder schnellen Übergängen zwischen Positionen.', log:false, level:'L1'},
+    ]},
+  ],
+  cooldown:[
+    {n:'Lat- & Schulterdehnung (an Stange hängen)', s:'45–60s', r:'—', note:'', ex:'Locker hängen, Schultern komplett passiv lassen. Nach Front-Lever-Arbeit besonders wohltuend.'},
+    {n:'Unterer Rücken — Childs Pose', s:'60s', r:'—', note:'', ex:'Auf Knien sitzen, Oberkörper nach vorne über die Knie ablegen, Arme ausgestreckt nach vorne. Entlastet den unteren Rücken nach Front-Lever-Arbeit.'},
+    {n:'Bizeps/Unterarm-Dehnung', s:'30s/Seite', r:'—', note:'', ex:'Arm gestreckt, Handfläche nach oben/vorne drehen, mit anderer Hand die Finger sanft nach unten ziehen.'},
+    {n:'Hüftbeuger-Dehnung', s:'45s/Seite', r:'—', note:'', ex:'Tiefer Ausfallschritt, Becken nach vorne kippen — nach Pike Compression wichtig zum Ausgleich.'},
+  ],
+  recovery:{
+    cns:[
+      {lbl:'Hohlkreuz bei Front Lever Hold', val:'Stufe zurück (mehr Tuck) oder Zeit verkürzen', cls:'r'},
+      {lbl:'Griffkraft macht zuerst schlapp', val:'Normal — Pause verlängern, Active Hangs separat üben', cls:'a'},
+      {lbl:'Unterer Rücken zieht am nächsten Tag', val:'Pike Compression Volumen reduzieren', cls:'a'},
+    ],
+    tipps:['Front Lever ist einer der anspruchsvollsten Skills — Geduld mit der Tuck-Stufe zahlt sich aus','Die Schulterblatt-Depression (Schultern "runterziehen") ist der Schlüssel zu fast jedem Skill hier','Griffkraft ermüdet schneller als Rückenkraft — wenn der Griff aufgibt, ist der Satz trotzdem fertig','Hüftbeuger-Arbeit (Pike Compression) nicht überspringen — sie ist die Basis für L-Sit UND Front Lever'],
+  }
+},
+{
+  id:'sC', color:'var(--amber)', emoji:'💪', tag:'GANZKÖRPER C', title:'SKILL-FOKUS: PLANCHE & CORE-INTENSIV',
+  intensity:'SKILL', iCls:'b-jump', dataBg:'C',
+  focus:'Ganzkörper mit Fokus auf Planche-Progressionen, Trizeps/Brust-Kraft und intensives Core-Training.',
+  info:'🕐 60–75 Min · Klimmzugstange + Parallettes/Stühle + Matte',
+  stop:null, warn:'Planche-Lean-Progressionen belasten die Handgelenke stark — Warm-up hier besonders ernst nehmen.',
+  warmup: 'FULL',
+  secs:[
+    {l:'SKILL — PLANCHE PROGRESSION', c:'var(--amber)', e:[
+      {n:'Planche Lean (erhöht, Hände auf Parallettes/Stühle)', s:'4×15–25s', r:'90s', note:'Mehr Bewegungsfreiheit für Lean', ex:'Wie der Planche Lean aus Session A, aber Hände auf erhöhten Griffen (Parallettes, Stühle, Bücher) — das gibt mehr Platz, um die Schultern weiter über die Hände zu bringen, ohne dass die Füße/Knie im Weg sind. Aktive Protraktion, Rumpf bretthart, so weit lehnen wie kontrollierbar. Wenn 25s über mehrere Sessions sauber gelingen: Tuck Planche (Knie anheben) ist die nächste Stufe.', log:false, level:'L1 — Lean erhöht'},
+      {n:'Frog Stand / Crow Pose', s:'3×10–15s', r:'60s', note:'Armbalance + Vertrauen', ex:'Hände schulterbreit auf dem Boden, Knie auf die Ellenbogen/Oberarme legen, Gewicht langsam nach vorne auf die Hände verlagern bis die Füße abheben. Baut Vertrauen in die Armbalance und bereitet Handgelenke + Schultern auf mehr Gewicht auf den Händen vor — eine Brücke zwischen Push-Kraft und Planche/Handstand.', log:false, level:'Aufbau Armbalance'},
+      {n:'Tuck Planche Attempts (nur wenn Lean stark)', s:'3×5–8s', r:'90s', note:'Nur testen, nicht erzwingen', ex:'Aus dem Frog Stand / erhöhten Lean die Hüfte anheben und versuchen, beide Füße kurz vom Boden zu lösen während der Oberkörper waagerecht-ähnlich bleibt. Falls das aktuell nicht geht: einfach weglassen und stattdessen mehr Sätze Planche Lean machen. Dieser Punkt ist ein Ausblick, kein Pflichtprogramm — kommt automatisch, wenn Lean und Frog Stand stark genug sind.', log:false, level:'Vorschau — optional'},
+    ]},
+    {l:'PUSH — KRAFT & VOLUMEN', c:'var(--blue)', e:[
+      {n:'Push-Ups mit Pause unten (2s)', s:'4×8–12', r:'90s', note:'Kontrolle statt Schwung', ex:'Normaler Push-Up, aber unten 2 Sekunden Pause ohne den Boden zu berühren oder sich auszuruhen, dann explosionsfrei hoch. Eliminiert Schwung aus der Bewegung und baut Kraft im untersten Bereich auf — genau dort, wo Planche und Handstand-Push-Ups am schwersten sind.', log:true, level:'aktuell ~10, jetzt mit Pause'},
+      {n:'Diamond Push-Ups', s:'4×5–8', r:'90s', note:'Trizeps-Volumen für Planche', ex:'Wie in Session A. Trizeps ist der limitierende Faktor für Planche — hier zusätzliches Volumen.', log:true, level:'aktuell 3-5'},
+      {n:'Archer Push-Up Vorbereitung (breit, ungleich)', s:'3×4–6/Seite', r:'90s', note:'Vorstufe zu Archer — wie gewünscht', ex:'Breite Push-Up-Position, aber das Gewicht bewusst mehr auf eine Seite verlagern während des Runtergehens (der andere Arm bleibt fast gestreckt und unterstützt nur leicht). Noch nicht der volle Archer Push-Up, aber gewöhnt die Muskulatur an einseitige Belastung. Wenn das sich nach einigen Wochen leicht anfühlt: voller Archer Push-Up ist die nächste Stufe.', log:false, level:'Vorstufe Archer'},
+    ]},
+    {l:'PULL — FRONT LEVER & VOLUMEN', c:'var(--purple)', e:[
+      {n:'Unterstützter Klimmzug (Band, wechselnder Griff)', s:'4×6–10', r:'2min', note:'Diesmal: Neutralgriff falls möglich', ex:'Falls Griffe mit neutraler Position (Handflächen zueinander) verfügbar sind, hier nutzen — schont die Ellenbogen und baut den Bizeps/Unterarm zusätzlich auf. Sonst Übergriff wie Session B. Technik bleibt Priorität.', log:true, level:'Band, Neutral/Übergriff'},
+      {n:'Tuck Front Lever Hold', s:'3×8–12s', r:'90s', note:'Zweite Dosis pro Woche', ex:'Gleiche Übung wie Session B — Front Lever profitiert von häufigerer, kurzer Übung statt einmal viel Volumen. Form geht vor Zeit.', log:false, level:'L1 — aktuell'},
+    ]},
+    {l:'CORE — INTENSIV', c:'var(--green)', e:[
+      {n:'L-Sit Progression (Band-unterstützt, Beine angezogen)', s:'4×10–15s', r:'75s', note:'Zweite Dosis pro Woche', ex:'Wie Session A — auch hier gilt: häufiger und kurz schlägt selten und lang. Fokus auf aufrechten Oberkörper und Schulterdepression.', log:false, level:'Band + Knie an'},
+      {n:'Hollow Body Hold', s:'4×20–30s', r:'60s', note:'Zweite Dosis', ex:'Wie Session A. Diese Position so oft wie möglich in Top-Form trainieren — sie ist der gemeinsame Nenner aller deiner Zielskills.', log:false, level:'L1-2'},
+      {n:'Hanging Knee Raises', s:'3×8–12', r:'75s', note:'Hängend — Griff + Core', ex:'An der Stange hängen, Knie kontrolliert zur Brust ziehen (kein Schwung), langsam wieder strecken. Kombiniert Griffkraft-Ausdauer mit Core — gute Ergänzung zum Hollow Body und bereitet auf Hanging Leg Raises (gestreckt) vor.', log:false, level:'Aufbau'},
+      {n:'Plank mit Schulter-Tap', s:'3×16 Taps', r:'60s', note:'Anti-Rotation', ex:'In Plank-Position abwechselnd eine Hand zur gegenüberliegenden Schulter tippen, Hüfte bleibt absolut ruhig (keine Rotation). Trainiert die Rumpfstabilität, die bei einarmigen/asymmetrischen Skills später gebraucht wird.', log:false, level:'L1'},
+      {n:'Bridge / Hip Thrust (einbeinig optional)', s:'4×15', r:'60s', note:'Beckenboden + Glute-Kette', ex:'Rückenlage, Knie angewinkelt, Füße hüftbreit auf dem Boden. Becken nach oben drücken bis Oberkörper und Oberschenkel eine gerade Linie bilden, oben 2s halten und Gesäß bewusst anspannen, dann kontrolliert absenken. Bei guter Kontrolle: ein Bein gestreckt in der Luft halten für mehr Stabilitätsanforderung. Dritte Dosis pro Woche — Beckenboden und Glutes profitieren von Wiederholung.', log:false, level:'L1-2'},
+      {n:'Beckenboden — Aktivierung unter Spannung (Dead Bug Connect)', s:'3×8/Seite', r:'45s', note:'Integration in Bewegung', ex:'In der Dead-Bug-Position (Rückenlage, Arme senkrecht, Knie 90°) bei jeder Ausatmung bewusst leicht den Beckenboden mitaktivieren, während Arm und Bein sich bewegen — nicht fest verkrampfen, nur ein sanftes "Mitschwingen". Übt die Verbindung zwischen Beckenboden und Bauchdruck unter Bewegung, genau die Situation, die bei Front Lever, Planche und L-Sit automatisch gebraucht wird.', log:false, level:'L1'},
+    ]},
+  ],
+  cooldown:[
+    {n:'Handgelenk- & Unterarmdehnung', s:'45s/Position', r:'—', note:'', ex:'Wie Session A — nach viel Planche-Arbeit besonders wichtig.'},
+    {n:'Trizeps-Dehnung', s:'30s/Seite', r:'—', note:'', ex:'Arm hinter den Kopf beugen, mit der anderen Hand sanft am Ellenbogen nach hinten/unten ziehen.'},
+    {n:'Brustdehnung (Türrahmen)', s:'45s/Seite', r:'—', note:'', ex:'Wie Session A.'},
+    {n:'Hüftbeuger- & unterer Rücken Dehnung', s:'60s/Seite', r:'—', note:'', ex:'Tiefer Ausfallschritt + Childs Pose im Wechsel, nach intensiver Core-Arbeit.'},
+  ],
+  recovery:{
+    cns:[
+      {lbl:'Handgelenke schmerzen beim Lean', val:'Erhöhte Griffe nutzen, Mobilisation verlängern', cls:'r'},
+      {lbl:'Trizeps stark ermüdet nach Diamond Push-Ups', val:'Normal — nächstes Mal evtl. 1 Satz weniger', cls:'a'},
+      {lbl:'Planche Lean Winkel wird größer über Wochen', val:'Guter Fortschrittsindikator, weiter so', cls:'g'},
+    ],
+    tipps:['Planche ist primär ein Schulter- und Trizeps-Kraft-Skill, nicht nur Balance — die Push-Übungen hier sind kein Zufall','Der Lean-Winkel (wie weit du dich nach vorne lehnen kannst) ist dein Fortschrittsmaß — kein Stoppuhr-Wettrennen','Front Lever und L-Sit zweimal pro Woche kurz zu üben ist effektiver als einmal lang','Bei Handgelenkschmerzen: lieber Frog Stand und Lean mit erhöhten Griffen, weniger flacher Handstand'],
+  }
+},
+{
+  id:'sD', color:'var(--green)', emoji:'🚴', tag:'AUSDAUER — BIKE', title:'ZONE 2 GRUNDLAGE',
+  intensity:'BIKE', iCls:'b-bike', dataBg:'D',
+  focus:'Zone 2 Radfahren draußen — unterstützt Regeneration zwischen den Calisthenics-Tagen, baut Grundlagenausdauer auf und hilft beim Fettabbau.',
+  info:'🕐 1–1.5h · 🚴 Draußen',
+  stop:null, warn:null,
+  warmup:[
+    {n:'Lockeres Lostreten', s:'5 min', r:'—', note:'', ex:'Erste Minuten ganz locker treten, Beine aufwärmen bevor das Zone-2-Tempo aufgenommen wird.'},
+  ],
+  secs:[
+    {l:'HAUPT — ZONE 2', c:'var(--green)', e:[
+      {n:'Zone 2 Radfahren', s:'1–1.5h', r:'—', note:'130–145 BPM · Nasenatmung', ex:'Tempo bei dem du noch locker sprechen kannst, idealerweise durch die Nase atmen. HF 130–145. Diese Intensität ist optimal für Fettstoffwechsel UND fördert die Regeneration der Muskulatur durch verbesserte Durchblutung — perfekt an Tagen zwischen intensiven Calisthenics-Sessions.', log:false},
+    ]},
+  ],
+  cooldown:[
+    {n:'Lockeres Ausrollen', s:'5 min', r:'—', note:'', ex:'Letzte Minuten Intensität reduzieren, Puls langsam runterfahren lassen.'},
+    {n:'Waden- & Hüftbeuger-Dehnung', s:'2 min', r:'—', note:'', ex:'Waden an Wand dehnen, Hip Flexor Lunges — wichtig nach langem Sitzen auf dem Rad, besonders relevant da deine Hüftbeuger ohnehin Fokus-Thema sind.'},
+    {n:'Handgelenk-Mobilisation (kurz)', s:'1 min', r:'—', note:'', ex:'Ein paar lockere Handgelenkskreise — am Bike-Tag oft vergessen, hilft aber der Erholung der durch Calisthenics belasteten Strukturen.'},
+  ],
+  recovery:{
+    cns:[
+      {lbl:'Beine fühlen sich nach Bike frischer an', val:'Ziel erreicht — Regenerationseffekt', cls:'g'},
+      {lbl:'Erschöpft nach dem Bike', val:'Intensität zu hoch, nächstes Mal lockerer', cls:'a'},
+    ],
+    tipps:['Dieser Tag soll NICHT ermüden, sondern aktiv regenerieren — Zone 2 wirklich locker halten','Wenn Calisthenics-Sessions sehr intensiv waren, lieber am unteren Ende (1h) bleiben','Zone 2 ist gleichzeitig dein Fettabbau-Werkzeug bei moderatem Kaloriendefizit','1-1.5h Zone 2 reicht völlig — mehr verdrängt sonst Erholung für die Skill-Arbeit'],
+  }
+},
+{
+  id:'sE', color:'var(--red)', emoji:'⚡', tag:'SPRUNGKRAFT', title:'SPRUNGKRAFT & EXPLOSIVITÄT',
+  intensity:'JUMP', iCls:'b-jump', dataBg:'E',
+  bonus:true,
+  focus:'Sprungkraft-Session — Teil der Rotation, kommt automatisch alle paar Sessions. Explosivität und Athletik, ohne die Calisthenics-Skills zu stören (kein Volumen für Schultern/Handgelenke).',
+  info:'🕐 35–45 Min · Teil der Rotation',
+  stop:'Wenn Sprünge nachlassen → sofort aufhören.',
+  warn:'Diese Session ersetzt KEINE der drei Ganzkörper-Sessions dauerhaft — nur gelegentlich einstreuen.',
+  warmup:[
+    {n:'Lockerjogging / Radfahren', s:'5 min', r:'—', note:'Sehnen aufwärmen', ex:'Locker anlaufen, kein Tempo.'},
+    {n:'Exz. Calf Raises (5s runter)', s:'2×8', r:'60s', note:'Achillessehne', ex:'Auf Treppenstufe: 2-beinig hoch, 1-beinig 5s runter. Pflicht vor Sprüngen.'},
+    {n:'Tibialis Raises (Wand)', s:'2×20', r:'45s', note:'Shin Splints Prävention', ex:'Rücken an Wand, Fersen vorne, Zehenspitzen so hoch wie möglich heben.'},
+    {n:'Sub-Max Sprünge 60-70%', s:'5×1', r:'30s', note:'Körper kalibrieren', ex:'Einfache Sprünge ohne Volleinsatz um das ZNS aufzuwecken.'},
+  ],
+  secs:[
+    {l:'REAKTIVKRAFT — POGOS', c:'var(--red)', e:[
+      {n:'Pogos beidbeinig', s:'4×20', r:'90s', note:'GCT minimal', ex:'Stehend auf der Stelle federn, Knie fast gestreckt, Energie aus den Waden. Ziel: minimale Bodenkontaktzeit.', log:false},
+      {n:'Pogos einbeinig', s:'3×12/Bein', r:'90s', note:'', ex:'Gleiche Technik, ein Bein. Stabilität wichtig.', log:false},
+    ]},
+    {l:'EXPLOSIVKRAFT — JUMPS', c:'var(--amber)', e:[
+      {n:'Max Vertical Jump (Stand)', s:'5×2', r:'2.5min', note:'100% Intent', ex:'Aus dem Stand maximal hochspringen, Arme nutzen, volle Pause zwischen Sprüngen.', log:false},
+      {n:'Broad Jump Max', s:'4×3', r:'2min', note:'Horizontale Power', ex:'Aus dem Stand so weit wie möglich nach vorne springen, weich landen.', log:false},
+      {n:'Single-Leg Bound (Beinwechsel)', s:'3×6/Bein', r:'2min', note:'Reaktiv + einseitig', ex:'Auf einem Bein abspringen, auf dem anderen landen, sofort wieder abspringen. Kurze Bodenkontaktzeit.', log:false},
+    ]},
+  ],
+  cooldown:[
+    {n:'Exz. Calf Raises (5s runter)', s:'3×8', r:'60s', note:'PFLICHT nach Sprüngen', ex:'Wie im Warm-up — jetzt nach Belastung, Achillessehne stärken.'},
+    {n:'Hüftbeuger- & Wadendehnung', s:'45s/Seite', r:'—', note:'', ex:'Hip Flexor Lunge + Waden an der Wand dehnen.'},
+  ],
+  recovery:{
+    cns:[
+      {lbl:'Sprünge lassen nach', val:'Sofort stoppen', cls:'r'},
+      {lbl:'Handgelenke/Schultern noch müde von Calisthenics', val:'Diese Session verschieben — sie soll frisch sein', cls:'a'},
+    ],
+    tipps:['Diese Session braucht ein frisches Nervensystem — nicht direkt nach einem harten Skill-Tag','Alle 1-2 Wochen reicht für den athletischen Reiz, ohne den Calisthenics-Fortschritt zu bremsen','Beine und Sprungkraft profitieren auch indirekt von Hollow Body & Core aus den anderen Sessions'],
+  }
+},
+
+];
+// ══════════════════════════════════════════════
+//  SKILL PROGRESSIONS — shown on Skills page
+//  "current" = where Dorian is now based on his input
+// ══════════════════════════════════════════════
+const SKILLS = [
+  {
+    name: 'PLANCHE', color: 'var(--amber)', icon: '🤸',
+    desc: 'Ganzkörper-Push-Skill: Körper waagerecht in der Luft halten, nur Hände am Boden. Braucht enorme Schulter-, Trizeps- und Rumpfkraft sowie aktive Protraktion.',
+    steps: [
+      {name: 'Planche Lean (Boden)', desc: 'Aus dem Liegestütz-Support Schultern über die Hände lehnen, Rumpf bretthart, aktive Protraktion. Trainiert in Session A.', badge: 'AKTUELL', current: true},
+      {name: 'Planche Lean (erhöht)', desc: 'Gleiche Übung mit Händen auf Parallettes/Stühlen für mehr Bewegungsfreiheit. Trainiert in Session C.', badge: 'AKTUELL', current: true},
+      {name: 'Frog Stand / Crow Pose', desc: 'Knie auf Ellenbogen, Gewicht auf Hände verlagern bis Füße abheben. Brücke zur Tuck Planche.', badge: 'AUFBAU', current: false},
+      {name: 'Tuck Planche', desc: 'Körper waagerecht, Knie eng zur Brust gezogen, Füße komplett vom Boden. Erste echte Planche-Stufe.', badge: 'NÄCHSTES ZIEL', current: false},
+      {name: 'Advanced Tuck Planche', desc: 'Wie Tuck, aber Knie weiter weg vom Körper — Hebelarm wird länger.', badge: 'SPÄTER', current: false},
+      {name: 'Straddle Planche', desc: 'Beine gestreckt und gespreizt — reduziert den Hebel etwas gegenüber Full Planche.', badge: 'SPÄTER', current: false},
+      {name: 'Full Planche', desc: 'Körper komplett gestreckt und waagerecht. Langfristiges Endziel — realistisch 1-3+ Jahre konsequentes Training je nach Ausgangslage.', badge: 'LANGFRISTZIEL', current: false},
+    ]
+  },
+  {
+    name: 'FRONT LEVER', color: 'var(--purple)', icon: '🔥',
+    desc: 'Ganzkörper-Pull-Skill: An der Stange hängend den Körper waagerecht halten. Braucht starke Lats, Rumpfspannung und Schulterblatt-Depression.',
+    steps: [
+      {name: 'Tuck Front Lever', desc: 'Knie eng zur Brust, Oberkörper waagerecht, Becken neutral (kein Hohlkreuz). Trainiert in Session B & C.', badge: 'AKTUELL', current: true},
+      {name: 'Negative Front Lever Rows', desc: 'Aus Tuck-Position rudern und langsam zurücksinken — baut exzentrische Kraft auf.', badge: 'AKTUELL', current: true},
+      {name: 'Advanced Tuck Front Lever', desc: 'Wie Tuck, aber Knie weiter vom Körper weg — größerer Hebel.', badge: 'NÄCHSTES ZIEL', current: false},
+      {name: 'Single-Leg Front Lever', desc: 'Ein Bein gestreckt, eines angezogen — Übergang zwischen Tuck und Full.', badge: 'SPÄTER', current: false},
+      {name: 'Straddle Front Lever', desc: 'Beide Beine gestreckt und gespreizt.', badge: 'SPÄTER', current: false},
+      {name: 'Full Front Lever', desc: 'Körper komplett gestreckt waagerecht. Langfristiges Endziel.', badge: 'LANGFRISTZIEL', current: false},
+    ]
+  },
+  {
+    name: 'HANDSTAND', color: 'var(--cyan)', icon: '🙆',
+    desc: 'Balance auf den Händen mit gestrecktem Körper. Braucht Schulterkraft, Rumpfspannung und vor allem Balance-Gefühl, das nur durch Wiederholung entsteht.',
+    steps: [
+      {name: 'Wall Handstand (Bauch zur Wand)', desc: 'Hände nah an der Wand, Bauch zeigt zur Wand, Körper gerade, aktive Schulterprotraktion. Trainiert in Session A.', badge: 'AKTUELL', current: true},
+      {name: 'Pike Hold (Schulterposition)', desc: 'Hüfte hoch, Schultern aktiv über den Händen — übt die Zielposition der Schulter.', badge: 'AKTUELL', current: true},
+      {name: 'Wall Handstand (Rücken zur Wand)', desc: 'Schwerer: Wand dient nur als Absicherung für die Füße, mehr Balance-Anforderung an Schultern/Core.', badge: 'NÄCHSTES ZIEL', current: false},
+      {name: 'Chest-to-Wall Handstand Holds', desc: 'Längere Halte-Zeiten mit Fokus auf perfekt gestrecktem Körper (kein Bananen-Rücken).', badge: 'SPÄTER', current: false},
+      {name: 'Freestanding Handstand (Kick-ups)', desc: 'Erste Versuche ohne Wand — kurze Balance-Momente, viele Wiederholungen statt langer Halte.', badge: 'SPÄTER', current: false},
+      {name: 'Freistehender Handstand (10s+)', desc: 'Stabile Balance ohne Wand. Langfristiges Endziel — Balance braucht oft Monate an Übung.', badge: 'LANGFRISTZIEL', current: false},
+    ]
+  },
+  {
+    name: 'PULL-UPS', color: 'var(--blue)', icon: '💪',
+    desc: 'Saubere Klimmzüge mit vollem Bewegungsausmaß. Aktuell mit starkem Band im Untergriff — Ziel ist die Technik perfektionieren und das Band schrittweise schwächer wählen.',
+    steps: [
+      {name: 'Band-unterstützt (stark, Untergriff)', desc: 'Voller Hang, kontrollierter Zug, Brust zur Stange, Schulterblätter aktiv. Aktuelles Niveau, Session A.', badge: 'AKTUELL', current: true},
+      {name: 'Band-unterstützt (stark, Übergriff)', desc: 'Gleiche Technik, Übergriff — Zielgriffart für "saubere Pull-Ups". Session B.', badge: 'AKTUELL', current: true},
+      {name: 'Band-unterstützt (mittel)', desc: 'Schwächeres Band, gleiche perfekte Technik. Erst wechseln wenn aktuelle Stufe über mehrere Wochen mühelos und technisch saubererwird.', badge: 'NÄCHSTES ZIEL', current: false},
+      {name: 'Band-unterstützt (leicht)', desc: 'Minimale Unterstützung — fast Eigengewicht.', badge: 'SPÄTER', current: false},
+      {name: '1-3 unassistierte Klimmzüge', desc: 'Erste komplette Wiederholungen ohne Band, mit voller Technik.', badge: 'SPÄTER', current: false},
+      {name: '10 saubere Klimmzüge', desc: 'Volle Bewegung, kein Schwung, kontrollierte Negative. Langfristiges Endziel.', badge: 'LANGFRISTZIEL', current: false},
+    ]
+  },
+  {
+    name: 'L-SIT', color: 'var(--green)', icon: '🧩',
+    desc: 'Sitzend/hängend Beine gestreckt waagerecht halten, Oberkörper aufrecht. Braucht starke Hüftbeuger (deine aktuelle Schwachstelle) und Schulterdepression.',
+    steps: [
+      {name: 'Pike Compression (Hüftbeuger)', desc: 'Beine zur Brust ziehen bei aufrechtem Oberkörper — gezieltes Hüftbeuger-Training. Session B.', badge: 'AKTUELL', current: true},
+      {name: 'L-Sit mit Band + Knie angezogen', desc: 'Band von oben entlastet, Knie zur Brust, Oberkörper aufrecht, Schultern aktiv nach unten. Session A & C.', badge: 'AKTUELL', current: true},
+      {name: 'L-Sit mit Band + 1 Bein gestreckt', desc: 'Ein Bein nach dem anderen strecken, während das andere noch angezogen bleibt.', badge: 'NÄCHSTES ZIEL', current: false},
+      {name: 'L-Sit mit Band + beide Beine gestreckt', desc: 'Volle Position, aber noch mit Unterstützung von oben.', badge: 'SPÄTER', current: false},
+      {name: 'L-Sit ohne Band, Tuck', desc: 'Erste unassistierte Versuche mit angezogenen Beinen.', badge: 'SPÄTER', current: false},
+      {name: 'L-Sit 20s frei (Beine gestreckt)', desc: 'Volle Position ohne Hilfe, 20 Sekunden gehalten. Langfristiges Endziel.', badge: 'LANGFRISTZIEL', current: false},
+    ]
+  },
+];
+// ══════════════════════════════════════════════
+//  PLAN PAGE CONTENT (Wochenstruktur, Methodik)
+// ══════════════════════════════════════════════
+const PLAN_HTML = `
+<div class="gsec">Wochenstruktur</div>
+<div class="gcard"><div class="gcb">
+  <div class="dr"><div class="dl">Session A</div><div class="dv c">Ganzkörper — Handstand & Planche-Prep (Push-Schwerpunkt)</div></div>
+  <div class="dr"><div class="dl">Session B</div><div class="dv p">Ganzkörper — Front Lever & Pull-Fokus</div></div>
+  <div class="dr"><div class="dl">Session C</div><div class="dv a">Ganzkörper — Planche & Core-Intensiv</div></div>
+  <div class="dr"><div class="dl">Bike</div><div class="dv g">Zone 2 — Regeneration & Ausdauer</div></div>
+  <div class="dr"><div class="dl">Sprung</div><div class="dv" style="color:var(--red)">Sprungkraft & Explosivität</div></div>
+  <div class="dr"><div class="dl">Rotation (6er-Zyklus)</div><div class="dv">A → Bike → B → Sprung → C → Bike → (wieder von vorne)</div></div>
+  <div class="dr"><div class="dl">Kein fester Wochentag</div><div class="dv">App schaltet nach "FERTIG" automatisch zur nächsten Session — bei 3-4×/Woche dauert ein Zyklus ca. 1.5-2 Wochen</div></div>
+  <div class="dr"><div class="dl">Ergebnis</div><div class="dv g">A, B, C je 1× pro Zyklus · Bike 2× · Sprung 1× — erfüllt automatisch "Bike 1-2×/Woche" und "Sprung alle 1-2 Wochen"</div></div>
+</div></div>
+
+<div class="gsec">Warum Ganzkörper statt Split?</div>
+<div class="gcard"><div class="gcb">
+  <div class="dr"><div class="dl">Skill-Frequenz</div><div class="dv">Planche, Front Lever, Handstand und L-Sit brauchen HÄUFIGE, kurze Praxis — Ganzkörper erlaubt das 3×/Woche statt nur 1×</div></div>
+  <div class="dr"><div class="dl">Push/Pull-Balance</div><div class="dv">Jede Session enthält Push UND Pull — verhindert muskuläre Dysbalancen, die bei Calisthenics-Skills zu Verletzungen führen</div></div>
+  <div class="dr"><div class="dl">Regeneration</div><div class="dv">Bike-Tage zwischen den Sessions geben Schultern/Handgelenken Zeit, ohne komplett zu pausieren</div></div>
+</div></div>
+
+<div class="gsec">Progressions-Prinzip</div>
+<div class="gcard"><div class="gcb">
+  <div class="dr"><div class="dl">Wann zur nächsten Stufe?</div><div class="dv g">Wenn die aktuelle Stufe über 2-3 Sessions mit PERFEKTER Form und am oberen Ende der Zielzeit/-wiederholungen gelingt</div></div>
+  <div class="dr"><div class="dl">Was zählt als "perfekt"?</div><div class="dv">Kein Hohlkreuz, aktive Schulterblätter, kontrollierte Bewegung ohne Schwung</div></div>
+  <div class="dr"><div class="dl">Plateau?</div><div class="dv">Normal. Zusätzliche Sätze der aktuellen Stufe statt Frustration — Geduld ist Teil des Trainings</div></div>
+  <div class="dr"><div class="dl">Skill vs. Krafttraining</div><div class="dv">Skills (Planche Lean, Front Lever, Handstand) immer ZUERST in der Session, wenn das Nervensystem frisch ist</div></div>
+</div></div>
+
+<div class="gsec">Wichtige Prinzipien für deine Ziele</div>
+<div class="gcard"><div class="gcb">
+  <div class="dr"><div class="dl">Schulterblatt-Kontrolle</div><div class="dv c">Protraktion (Push), Retraktion (Pull), Depression (beide), Elevation — wird in JEDEM Warm-up trainiert</div></div>
+  <div class="dr"><div class="dl">Hüftbeuger</div><div class="dv c">Gezielt in Pike Compression & L-Sit-Progressionen adressiert — deine angegebene Schwachstelle</div></div>
+  <div class="dr"><div class="dl">Hollow Body</div><div class="dv c">Erscheint in jeder Session — das Fundament für Front Lever, Handstand und Planche gleichzeitig</div></div>
+  <div class="dr"><div class="dl">Technik vor Tempo</div><div class="dv c">Alle Logging-Felder fragen nach Wiederholungen mit GUTER Form — schlechte Reps zählen nicht</div></div>
+</div></div>
+
+<div class="gsec">Realistische Zeithorizonte</div>
+<div class="gcard"><div class="gcb">
+  <div class="dr"><div class="dl">Pull-Ups (Band → frei)</div><div class="dv a">2-6 Monate, stark abhängig vom Körpergewicht</div></div>
+  <div class="dr"><div class="dl">L-Sit (Band → 20s frei)</div><div class="dv a">3-9 Monate — Hüftbeuger-Kraft ist oft der limitierende Faktor</div></div>
+  <div class="dr"><div class="dl">Tuck Front Lever (sauber)</div><div class="dv a">2-4 Monate</div></div>
+  <div class="dr"><div class="dl">Tuck Planche (sauber)</div><div class="dv a">3-6 Monate</div></div>
+  <div class="dr"><div class="dl">Wall Handstand → Freistehend</div><div class="dv a">6-18 Monate (Balance braucht Zeit)</div></div>
+  <div class="dr"><div class="dl">Full Planche / Front Lever</div><div class="dv" style="color:var(--red)">1-3+ Jahre — das ist normal, nicht entmutigend gemeint</div></div>
+</div></div>
+`;
+
+// ══════════════════════════════════════════════
+//  ERNÄHRUNG / RECOVERY PAGE CONTENT
+// ══════════════════════════════════════════════
+const TIPPS_HTML = `
+<div class="tip-card">
+  <div class="tip-head"><span class="tip-icon">⚖️</span><h3>Kraft-zu-Gewicht-Verhältnis</h3></div>
+  <div class="tip-body">
+    <div class="tip-item">Für Planche, Front Lever und Handstand ist dein Körpergewicht der größte Hebel, den du kontrollieren kannst — jedes kg weniger (bei gleicher Kraft) macht jeden Skill spürbar leichter.</div>
+    <div class="tip-item">Moderates Defizit (ca. 300-500 kcal/Tag unter Erhaltung) erlaubt Fettabbau, ohne dass die Kraft im Training zusammenbricht. Crash-Diäten sind hier kontraproduktiv — du brauchst Energie für Skill-Arbeit.</div>
+    <div class="tip-item">Protein hoch halten (ca. 1.8-2.2g/kg Körpergewicht) — schützt die Muskulatur, die du für die Skills brauchst, während du Fett verlierst.</div>
+    <div class="tip-item">Gewicht 1-2× pro Woche morgens nüchtern messen (Tracker-Tab) — Tagesschwankungen sind normal, der Trend über Wochen zählt.</div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-head"><span class="tip-icon">🍽️</span><h3>Ernährung — praktisch</h3></div>
+  <div class="tip-body">
+    <div class="tip-item">Protein zuerst: Jede Mahlzeit mit einer Proteinquelle starten (Eier, Quark, Hähnchen, Fisch, Linsen) — sättigt am längsten und schützt die Muskulatur.</div>
+    <div class="tip-item">Vollwertige Kohlenhydrate (Reis, Kartoffeln, Vollkorn, Obst) rund ums Training — liefern Energie für intensive Skill-Sessions.</div>
+    <div class="tip-item">Flüssige Kalorien (Softdrinks, Säfte) sind oft der einfachste Hebel für ein Defizit, ohne hungrig zu sein.</div>
+    <div class="tip-item">Gemüse/Ballaststoffe in großer Menge — füllen den Magen bei wenig Kalorien, unterstützen Verdauung und Sättigung.</div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-head"><span class="tip-icon">🍺</span><h3>Alkohol — ehrliche Einordnung</h3></div>
+  <div class="tip-body">
+    <div class="tip-item">Alkohol liefert reine Kalorien ohne Nährwert (ca. 7 kcal/g) und wird vom Körper bevorzugt verstoffwechselt — währenddessen wird Fettverbrennung pausiert. Bei einem Fettabbau-Ziel ist weniger Alkohol der direkteste Hebel.</div>
+    <div class="tip-item">Schlafqualität sinkt messbar nach Alkohol (weniger Tiefschlaf/REM) — und Schlaf ist die Zeit, in der sich Schultern, Handgelenke und Muskulatur von der Skill-Arbeit erholen.</div>
+    <div class="tip-item">Realistischer Ansatz statt "nie wieder": Alkohol bewusst einplanen (z.B. an Tagen ohne Training am nächsten Morgen), Menge reduzieren, und nach intensiven Skill-Tagen eher meiden, da Hände/Balance am nächsten Tag sonst spürbar schlechter sind.</div>
+    <div class="tip-item">Kein Drama machen — gelegentlicher Alkohol wird deine Fortschritte nicht zerstören. Häufiger/regelmäßiger Konsum bremst aber sowohl Fettabbau als auch Erholung messbar.</div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-head"><span class="tip-icon">😴</span><h3>Schlaf & Regeneration</h3></div>
+  <div class="tip-body">
+    <div class="tip-item">7-9h Schlaf sind besonders wichtig für Skill-Lernen — motorisches Lernen (Balance bei Handstand, Koordination bei Front Lever) festigt sich vor allem im Schlaf.</div>
+    <div class="tip-item">Handgelenke und Schultern sind die "Nadelöhre" bei Calisthenics — bei Beschwerden lieber einen Tag mehr Pause als durchziehen, sonst drohen Wochen Ausfall statt Tage.</div>
+    <div class="tip-item">Bike-Tage sind aktive Erholung — sie sollen die Beine/den Kreislauf bewegen, ohne Schultern/Handgelenke zusätzlich zu belasten.</div>
+    <div class="tip-item">Mobilität (Warm-up-Übungen) auch an trainingsfreien Tagen kurz wiederholen (5-10min) beschleunigt die Anpassung der Schultern an die neuen Bewegungsmuster.</div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-head"><span class="tip-icon">📋</span><h3>Wichtige Begriffe — kurz erklärt</h3></div>
+  <div class="tip-body">
+    <div class="tip-item"><strong style="color:var(--cyan)">Protraktion:</strong> Schulterblätter bewegen sich nach vorne/außen vom Rücken weg (Oberkörper rundet sich leicht). Zentral für Planche & Push-Kraft.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Retraktion:</strong> Schulterblätter ziehen sich zur Wirbelsäule zusammen. Zentral für Klimmzüge & Front Lever.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Depression:</strong> Schulterblätter ziehen nach unten (weg von den Ohren). Wichtig für fast alle Hänge- und Stütz-Positionen.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Elevation:</strong> Schulterblätter heben sich Richtung Ohren. Wird kontrolliert trainiert, damit du sie auch bewusst VERMEIDEN kannst, wo nötig.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Hollow Body:</strong> Rückenlage, unterer Rücken flach am Boden, leichte Rundung im Oberkörper. Die Basis-Spannungsposition für fast jeden Skill.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Beckenboden:</strong> Wird bei Planche, Front Lever und L-Sit automatisch mitaktiviert, da der Körper Druck im Bauchraum aufbaut. Der bewusste Übungsblock im Warm-up trainiert zusätzlich die Entspannungsphase — genauso wichtig wie die Anspannung, sonst drohen chronische Verspannung statt Funktion.</div>
+    <div class="tip-item"><strong style="color:var(--cyan)">Tuck:</strong> Angezogene Knie/Hüfte — die einfachste Variante eines Hebel-Skills (Front Lever, Planche). Mit zunehmender Kraft werden die Beine gestreckt/gespreizt.</div>
+  </div>
+</div>
+`;
+// ══════════════════════════════════════════════
+//  ROTATION — Calisthenics (A,B,C) + Bike (D) + Sprung (E)
+//  6er-Zyklus: jede Skill-Session 1x, Bike 2x, Sprung 1x pro Zyklus.
+//  Bei 3-4 Trainingstagen/Woche dauert ein Zyklus ca. 1.5-2 Wochen —
+//  das erfüllt "Bike 1-2x/Woche" und "Sprung alle 1-2 Wochen" automatisch,
+//  ohne feste Wochentage festzulegen.
+// ══════════════════════════════════════════════
+const ROTATION = [0, 3, 1, 4, 2, 3]; // indices into S: A, Bike, B, Sprung, C, Bike
+
+function currentSession() {
+  const rIdx = ST.rIdx || 0;
+  return S[ROTATION[rIdx % ROTATION.length]];
+}
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let ST = (() => {
+  try { return JSON.parse(localStorage.getItem('calisys_v2') || 'null') || {rIdx:0,num:1,chk:{},logs:{},hist:[],dates:[],weights:[]}; }
+  catch(e) { return {rIdx:0,num:1,chk:{},logs:{},hist:[],dates:[],weights:[]}; }
+})();
+function save() { try { localStorage.setItem('calisys_v2', JSON.stringify(ST)); } catch(e){} }
+function K(id,si,ei) { return id+':'+si+':'+ei; }
+
+function totalEx(secs) { return secs.reduce((a,s)=>a+s.e.length, 0); }
+function doneEx(id,secs) {
+  let d=0;
+  secs.forEach((sec,si)=>sec.e.forEach((_,ei)=>{ if(ST.chk[K(id,si,ei)]) d++; }));
+  return d;
+}
+function tog(k) { ST.chk[k]=!ST.chk[k]; save(); render(); }
+function togOpen(row) { row.classList.toggle('open'); }
+
+function isLog(ex) { return !!ex.log; }
+
+function saveLog(k, reps) {
+  if(!ST.logs[k]) ST.logs[k]=[];
+  ST.logs[k].push({reps:parseInt(reps)||0, d:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})});
+  if(ST.logs[k].length>12) ST.logs[k].shift();
+  save();
+}
+
+function getHint(k, sets) {
+  const logs = ST.logs[k];
+  if(!logs||!logs.length) return null;
+  const last = logs[logs.length-1];
+  const m = sets.match(/(\d+)[–\-](\d+)|(\d+)/);
+  const target = m ? (m[2]?parseInt(m[2]):m[3]?parseInt(m[3]):10) : 10;
+  if(last.reps >= target && last.reps > 0) {
+    return {up:true, msg:'▲ Stark — bei perfekter Form: Progression erwägen'};
+  }
+  return {up:false, msg:'→ Aktuelle Stufe weiter festigen'};
+}
+
+// ══════════════════════════════════════════════
+//  BUILD FUNCTIONS
+// ══════════════════════════════════════════════
+function buildWarmup(containerId, warmup, id) {
+  const cont = document.getElementById(containerId);
+  if(!cont) return;
+  const list = (warmup === 'FULL') ? WARMUP_FULL : warmup;
+  const w = document.createElement('div'); w.className='sec';
+  w.innerHTML = `<div class="sec-head"><div class="sec-bar" style="background:#555"></div><div class="sec-lbl">Warm-Up — Gelenke & Schulterblätter</div></div><div class="ex-list" id="${containerId}-wu"></div>`;
+  cont.appendChild(w);
+  const el = document.getElementById(containerId+'-wu');
+  list.forEach((ex,ei) => {
+    const row = document.createElement('div'); row.className='ex-row';
+    row.innerHTML = `<div class="ex-main"><div class="ei">${ei+1}</div><div class="eb"><div class="en">${ex.n}</div><div class="ecs"><span class="chip c-s">${ex.s}</span>${ex.r&&ex.r!=='—'?'<span class="chip c-r">⏱ '+ex.r+'</span>':''}${ex.note?'<span class="chip c-n">'+ex.note+'</span>':''}</div></div>${ex.ex?'<span style="font-family:\'Share Tech Mono\',monospace;font-size:0.55rem;color:var(--cyan);margin-left:auto;flex-shrink:0;padding-top:2px;">▾ INFO</span>':''}</div>${ex.ex?`<div class="ex-explain"><div class="explain-box">${ex.ex}</div></div>`:''}`;
+    if(ex.ex) { row.querySelector('.ex-main').addEventListener('click',()=>togOpen(row)); }
+    el.appendChild(row);
+  });
+}
+
+function buildSecs(containerId, secs, id) {
+  const cont = document.getElementById(containerId);
+  if(!cont) return;
+  secs.forEach((sec,si) => {
+    const w = document.createElement('div'); w.className='sec';
+    const dc = sec.e.filter((_,ei)=>ST.chk[K(id,si,ei)]).length;
+    w.innerHTML = `<div class="sec-head"><div class="sec-bar" style="background:${sec.c}"></div><div class="sec-lbl">${sec.l}</div><div class="sec-cnt">${dc}/${sec.e.length}</div></div><div id="${containerId}-${si}" class="ex-list"></div>`;
+    cont.appendChild(w);
+    const el = document.getElementById(containerId+'-'+si);
+    sec.e.forEach((ex,ei) => {
+      const k = K(id,si,ei);
+      const isDone = !!ST.chk[k];
+      const logs = ST.logs[k]||[];
+      const last = logs.length ? logs[logs.length-1] : null;
+      const doLog = isLog(ex);
+      let logHTML = '';
+      if(doLog) {
+        const prev = last ? `Letztes Mal: <span>${last.reps} Reps (${last.d})</span>` : 'Noch kein Log';
+        const hint = last ? getHint(k, ex.s) : null;
+        logHTML = `<div class="ex-log"><div class="log-prev">${prev}</div>
+          <div class="log-row">
+            <input class="log-input" id="rp-${k}" type="number" placeholder="Reps (gute Form)" min="0">
+            <div class="log-unit">reps</div>
+            <button class="log-btn" onclick="doLogReps('${k}','${ex.s}')">OK</button>
+          </div>
+          ${hint?`<div class="prog-hint ${hint.up?'hint-up':'hint-same'}">${hint.msg}</div>`:''}
+        </div>`;
+      }
+      const levelChip = ex.level ? `<span class="chip c-lvl">${ex.level}</span>` : '';
+      const explainHTML = ex.ex ? `<div class="ex-explain"><div class="explain-box">${ex.ex}</div></div>` : '';
+      const row = document.createElement('div');
+      row.className = 'ex-row' + (isDone?' done':'');
+      row.innerHTML = `<div class="ex-main"><div class="chk chk-toggle"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ei">${ei+1}</div><div class="eb info-toggle"><div class="en">${ex.n}</div><div class="ecs"><span class="chip c-s">${ex.s}</span>${ex.r&&ex.r!=='—'?'<span class="chip c-r">⏱ '+ex.r+'</span>':''}${levelChip}${ex.note?'<span class="chip c-n">'+ex.note+'</span>':''}</div></div>${ex.ex?'<span class="info-toggle" style="font-family:\'Share Tech Mono\',monospace;font-size:0.55rem;color:var(--cyan);margin-left:auto;flex-shrink:0;padding-top:2px;">▾ INFO</span>':''}</div>${explainHTML}${logHTML}`;
+      // Checkbox tap = toggle done
+      row.querySelector('.chk-toggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        tog(k);
+      });
+      // Tapping the exercise text/info = toggle explanation only (no done-toggle)
+      if(ex.ex) {
+        row.querySelectorAll('.info-toggle').forEach(elx => {
+          elx.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togOpen(row);
+          });
+        });
+      }
+      el.appendChild(row);
+    });
+  });
+}
+
+function buildRecov(containerId, recovery) {
+  const cont = document.getElementById(containerId);
+  if(!cont) return;
+  const cw = document.createElement('div'); cw.className='sec';
+  cw.innerHTML = `<div class="sec-head"><div class="sec-bar" style="background:var(--red)"></div><div class="sec-lbl">Signale checken</div></div><div class="info-list" id="${containerId}-cns"></div>`;
+  cont.appendChild(cw);
+  const ce = document.getElementById(containerId+'-cns');
+  recovery.cns.forEach(c => {
+    const item = document.createElement('div'); item.className='info-item';
+    item.innerHTML = `<div class="info-lbl">${c.lbl}</div><div class="info-val iv-${c.cls}">${c.val}</div>`;
+    ce.appendChild(item);
+  });
+  const tw = document.createElement('div'); tw.className='sec';
+  tw.innerHTML = `<div class="sec-head"><div class="sec-bar" style="background:var(--amber)"></div><div class="sec-lbl">Hinweise</div></div><div style="padding:8px 16px 12px" id="${containerId}-tips"></div>`;
+  cont.appendChild(tw);
+  const te = document.getElementById(containerId+'-tips');
+  recovery.tipps.forEach(t => {
+    const d = document.createElement('div');
+    d.style.cssText='display:flex;gap:8px;align-items:flex-start;font-size:0.73rem;color:var(--dim);padding:5px 0;border-bottom:1px solid var(--line);line-height:1.5;';
+    d.innerHTML = `<span style="color:var(--cyan);flex-shrink:0;font-size:0.62rem;margin-top:2px">▸</span>${t}`;
+    te.appendChild(d);
+  });
+}
+
+function buildCooldown(containerId, cooldown, id) {
+  const cont = document.getElementById(containerId);
+  if(!cont || !cooldown || !cooldown.length) return;
+  const w = document.createElement('div'); w.className='sec';
+  w.innerHTML = `<div class="sec-head"><div class="sec-bar" style="background:var(--blue)"></div><div class="sec-lbl">Cool-Down & Dehnen</div></div><div class="ex-list" id="${containerId}-cd"></div>`;
+  cont.appendChild(w);
+  const el = document.getElementById(containerId+'-cd');
+  cooldown.forEach((ex,ei) => {
+    const row = document.createElement('div'); row.className='ex-row';
+    row.innerHTML = `<div class="ex-main"><div class="ei">${ei+1}</div><div class="eb"><div class="en">${ex.n}</div><div class="ecs"><span class="chip c-s">${ex.s}</span>${ex.note?'<span class="chip c-n">'+ex.note+'</span>':''}</div></div>${ex.ex?'<span style="font-family:\'Share Tech Mono\',monospace;font-size:0.55rem;color:var(--cyan);margin-left:auto;flex-shrink:0;padding-top:2px;">▾ INFO</span>':''}</div>${ex.ex?`<div class="ex-explain"><div class="explain-box">${ex.ex}</div></div>`:''}`;
+    if(ex.ex) row.querySelector('.ex-main').addEventListener('click',()=>togOpen(row));
+    el.appendChild(row);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  RENDER — TRAINING PAGE
+// ══════════════════════════════════════════════
+function renderSession() {
+  const s = currentSession();
+  document.getElementById('sessNum').textContent = ST.num;
+
+  let html = '';
+  html += `<div class="plan-hero" style="border-left:none;">
+    <div class="hero-eye">${s.emoji} ${s.tag}</div>
+    <div class="hero-title" style="font-size:1.6rem;">${s.title}</div>
+    <div class="hero-sub">${s.focus}</div>
+    <div class="hero-tags" style="margin-top:10px;">
+      <span class="htag ht-c">${s.info}</span>
+    </div>
+  </div>`;
+
+  if(s.warn) html += `<div class="strip s-amber"><span class="si">⚠️</span><div class="sb"><strong>HINWEIS</strong>${s.warn}</div></div>`;
+  if(s.stop) html += `<div class="strip s-red"><span class="si">🛑</span><div class="sb"><strong>STOP</strong>${s.stop}</div></div>`;
+
+  html += `<div class="zdiv"><div class="zdiv-bar" style="background:#555"></div><div class="zdiv-title">🔧 Warm-Up</div><div class="zdiv-sub">Tippe für Erklärung</div></div>`;
+  html += `<div id="warmSecs"></div>`;
+
+  html += `<div class="zdiv"><div class="zdiv-bar" style="background:${s.color}"></div><div class="zdiv-title">Training</div><div class="zdiv-sub">Tippe = ✓ | ▾ INFO</div></div>`;
+  html += `<div id="mainSecs"></div>`;
+
+  html += `<div class="prog-wrap"><div class="prog-row"><span id="pTxt">0/0</span><span id="pPct">0%</span></div><div class="prog-track"><div class="prog-fill" id="pBar" style="width:0%"></div></div></div>`;
+
+  html += `<div id="coolSecs"></div>`;
+
+  html += `<div class="zdiv"><div class="zdiv-bar" style="background:var(--red)"></div><div class="zdiv-title">🧠 Recovery</div></div>`;
+  html += `<div id="recSecs"></div>`;
+
+  html += `<div class="btns"><button class="btn" onclick="prevS()">← ZURÜCK</button><button class="btn p" onclick="completeS()">FERTIG & WEITER →</button></div>`;
+  if(s.bonus) {
+    html += `<div class="btns" style="grid-template-columns:1fr;"><button class="btn" style="border-right:none;color:var(--amber);" onclick="skipS()">⏭ ÜBERSPRINGEN — WEITER ZUR NÄCHSTEN SESSION</button></div>`;
+  }
+
+  document.getElementById('sessContent').innerHTML = html;
+  buildWarmup('warmSecs', s.warmup, s.id);
+  buildSecs('mainSecs', s.secs, s.id);
+  buildCooldown('coolSecs', s.cooldown, s.id);
+  buildRecov('recSecs', s.recovery);
+
+  const allSecs = s.secs;
+  const t = totalEx(allSecs), d = doneEx(s.id, allSecs), pct = t ? Math.round(d/t*100) : 0;
+  document.getElementById('pTxt').textContent = d+' / '+t;
+  document.getElementById('pPct').textContent = pct+'%';
+  document.getElementById('pBar').style.width = pct+'%';
+
+  renderHist();
+  renderTracker();
+}
+
+function doLogReps(k, sets) {
+  const rpEl = document.getElementById('rp-'+k);
+  if(!rpEl) return;
+  const reps = parseInt(rpEl.value)||0;
+  if(reps===0) { toast('Reps eingeben'); return; }
+  saveLog(k, reps);
+  ST.chk[k] = true; save();
+  toast('✓ '+reps+' Reps gespeichert');
+  render();
+}
+
+function completeS() {
+  const s = currentSession();
+  const today = new Date().toLocaleDateString('de-DE');
+  ST.hist.unshift({
+    title: s.title, emoji: s.emoji, color: s.color, tag: s.tag,
+    date: new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  });
+  if(!ST.dates) ST.dates=[];
+  if(!ST.dates.includes(today)) ST.dates.push(today);
+  if(ST.hist.length>30) ST.hist.pop();
+  Object.keys(ST.chk).filter(k=>k.startsWith(s.id+':')).forEach(k=>delete ST.chk[k]);
+
+  ST.rIdx = (ST.rIdx||0) + 1;
+  ST.num++;
+  save(); toast('SESSION ABGESCHLOSSEN ✓'); render();
+}
+
+function prevS() {
+  ST.rIdx = ((ST.rIdx||0) - 1 + ROTATION.length) % ROTATION.length;
+  if(ST.num > 1) ST.num--;
+  save(); render();
+}
+
+function skipS() {
+  const s = currentSession();
+  Object.keys(ST.chk).filter(k=>k.startsWith(s.id+':')).forEach(k=>delete ST.chk[k]);
+  ST.rIdx = (ST.rIdx||0) + 1;
+  save(); toast('ÜBERSPRUNGEN'); render();
+}
+
+function renderHist() {
+  const hl = document.getElementById('hl');
+  if(!ST.hist||!ST.hist.length) { hl.innerHTML='<div style="font-family:\'Share Tech Mono\',monospace;font-size:0.58rem;color:var(--dim)">NOCH KEINE SESSIONS</div>'; return; }
+  hl.innerHTML='';
+  ST.hist.slice(0,6).forEach(h => {
+    const el = document.createElement('div'); el.className='hi';
+    el.innerHTML=`<div class="hi-line" style="background:${h.color}"></div><div style="flex:1"><div class="hi-name">${h.emoji} ${h.title}</div><div class="hi-date">${h.tag} · ${h.date}</div></div><div class="hi-ok">✓</div>`;
+    hl.appendChild(el);
+  });
+}
+
+function renderTracker() {
+  const hist = ST.hist||[];
+  const dates = ST.dates||[];
+  document.getElementById('tr-sessions').textContent = hist.length;
+
+  let streak=0;
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<30;i++){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const ds=d.toLocaleDateString('de-DE');
+    if(dates.includes(ds)) streak++;
+    else if(i>0) break;
+  }
+  document.getElementById('tr-streak').textContent = streak;
+
+  const mon=new Date(today); mon.setDate(today.getDate()-today.getDay()+1);
+  let weekCount=0;
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);if(dates.includes(d.toLocaleDateString('de-DE')))weekCount++;}
+  document.getElementById('tr-week').textContent = weekCount;
+  document.getElementById('week-status').textContent = weekCount >= 4 ? '✓ Ziel erreicht' : weekCount+' / 4-5';
+  document.getElementById('total-days').textContent = dates.length+' Tage';
+
+  const dayCounts={};
+  hist.forEach(h=>{
+    const day=h.date?h.date.split(',')[0]:null;
+    if(day){const parts=h.date.split('.');const d=new Date(parts[2]?parts[2].split(',')[0]:2024,parts[1]-1,parts[0]);const wd=['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()];dayCounts[wd]=(dayCounts[wd]||0)+1;}
+  });
+  const best=Object.entries(dayCounts).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('tr-best').textContent = best?best[0]:'—';
+  document.getElementById('next-sess').textContent = currentSession().tag;
+
+  const sd=document.getElementById('streakDots'); sd.innerHTML='';
+  for(let i=27;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const ds=d.toLocaleDateString('de-DE');
+    const dot=document.createElement('div');
+    dot.className='sday'+(dates.includes(ds)?' done':''+(i===0?' today':''));
+    dot.textContent=d.getDate();
+    sd.appendChild(dot);
+  }
+
+  renderWeightHistory();
+}
+
+function logWeight() {
+  const inp = document.getElementById('weightInput');
+  const val = parseFloat(inp.value);
+  if(!val || val<=0) { toast('Gewicht eingeben'); return; }
+  if(!ST.weights) ST.weights=[];
+  ST.weights.push({kg:val, date: new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})});
+  if(ST.weights.length>20) ST.weights.shift();
+  save();
+  inp.value='';
+  toast('✓ Gewicht gespeichert');
+  renderWeightHistory();
+}
+
+function renderWeightHistory() {
+  const el = document.getElementById('weightHistory');
+  if(!el) return;
+  const w = ST.weights||[];
+  if(!w.length) { el.innerHTML = '<div style="font-family:\'Share Tech Mono\',monospace;font-size:0.58rem;color:var(--dim)">Noch keine Einträge</div>'; return; }
+  let html = '';
+  const recent = w.slice(-6).reverse();
+  recent.forEach((entry,i) => {
+    let diff = '';
+    if(i < recent.length-1) {
+      const d = entry.kg - recent[i+1].kg;
+      diff = d===0 ? '→ 0' : (d>0 ? `▲ +${d.toFixed(1)}` : `▼ ${d.toFixed(1)}`);
+    }
+    html += `<div class="info-item"><div class="info-lbl">${entry.date}</div><div class="info-val" style="color:var(--cyan)">${entry.kg} kg ${diff?'<span style="color:var(--dim);font-size:0.6rem;margin-left:6px">'+diff+'</span>':''}</div></div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+//  RENDER — SKILLS PAGE
+// ══════════════════════════════════════════════
+function renderSkills() {
+  const cont = document.getElementById('skillContent');
+  let html = '';
+  SKILLS.forEach(skill => {
+    html += `<div class="gsec" style="color:${skill.color}"><span style="margin-right:4px">${skill.icon}</span>${skill.name}</div>`;
+    html += `<div class="gcard"><div class="gcb" style="padding-bottom:4px;"><div class="dl" style="margin-bottom:8px;line-height:1.6;">${skill.desc}</div></div><div class="ladder">`;
+    skill.steps.forEach((step,i) => {
+      html += `<div class="lstep${step.current?' current':''}">
+        <div class="lstep-num">${i+1}</div>
+        <div class="lstep-body">
+          <div class="lstep-name">${step.name}</div>
+          <div class="lstep-desc">${step.desc}</div>
+        </div>
+        <div class="lstep-badge">${step.badge}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  cont.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+function go(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs=['training','skills','tracker','plan','tipps'];
+  document.querySelectorAll('.ntab')[tabs.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='tracker') renderTracker();
+  if(id==='skills') renderSkills();
+  if(id==='plan') document.getElementById('planContent').innerHTML = PLAN_HTML;
+  if(id==='tipps') document.getElementById('tippsContent').innerHTML = TIPPS_HTML;
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ══════════════════════════════════════════════
+//  RENDER ENTRY POINT
+// ══════════════════════════════════════════════
+function render() {
+  renderSession();
+}
+
+render();
+
+</script>
+</body>
+</html>
